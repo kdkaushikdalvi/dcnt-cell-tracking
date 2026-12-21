@@ -24,6 +24,10 @@ export interface ProductionEntry {
   testResult?: TestResult
   // Imported from a line traceability report (thickness, laser, OCV-IR, grading conveyor).
   traceability?: TraceabilityResult
+  /** Battery module the cell was built into, from a module traceability report (e.g. "M2KCBE516314AHF5E6203421"). */
+  moduleCode?: string
+  /** Battery pack the cell's module was built into, from a pack traceability report (e.g. "P2KCBE516314AHF5E6203421"). */
+  packCode?: string
   dateTime: string
   createdAt: string
 }

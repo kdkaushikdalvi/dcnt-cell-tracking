@@ -44,11 +44,27 @@ export const entriesApi = {
       method: 'PATCH',
       body: JSON.stringify({ testResult }),
     }),
-  /** Stores a traceability row from the production line report. */
-  saveTraceability: (id: string, traceability: TraceabilityResult) =>
+  /** Stores a traceability row from the production line report, and the module and pack the cell went into (module / pack report). */
+  saveTraceability: (id: string, traceability: TraceabilityResult, links: { moduleCode?: string, packCode?: string } = {}) =>
     request<ProductionEntry>(`/formEntries/${encodeURIComponent(id)}`, {
       method: 'PATCH',
-      body: JSON.stringify({ traceability }),
+      body: JSON.stringify({
+        traceability,
+        ...(links.moduleCode && { moduleCode: links.moduleCode }),
+        ...(links.packCode && { packCode: links.packCode }),
+      }),
+    }),
+  /** Takes cells out of their module (the cells themselves are kept). */
+  clearModule: (id: string) =>
+    request<ProductionEntry>(`/formEntries/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ moduleCode: null }),
+    }),
+  /** Takes cells out of their pack (the cells and their modules are kept). */
+  clearPack: (id: string) =>
+    request<ProductionEntry>(`/formEntries/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ packCode: null }),
     }),
   create: (draft: ProductionEntryDraft) => {
     const now = new Date().toISOString()

@@ -39,14 +39,23 @@ interface ParsedRow {
   testResult?: TestResult
   /** Results for a traceability report row. */
   traceability?: TraceabilityResult
+  /** Module report: the module this cell was built into. */
+  moduleCode?: string
+  /** Pack report: the pack this cell's module was built into. */
+  packCode?: string
   /** Tester row whose barcode is already in the list: its results are attached to that entry. */
   existingId?: string
   error?: string
 }
 
 interface ParsedFile {
-  kind: 'entries' | 'tester' | 'traceability'
+  /** 'module' is a traceability report with a Module Code column; 'pack' also has a Pack Code column. */
+  kind: 'entries' | 'tester' | 'traceability' | 'module' | 'pack'
   rows: ParsedRow[]
+  /** Module and pack reports: how many modules the file lists. */
+  moduleCount?: number
+  /** Pack report: how many packs the file lists. */
+  packCount?: number
   /** Tester and traceability reports: cell type read from the barcodes (e.g. "…314AH…"), when they all agree. */
   detectedCellType?: CellType
   step?: string
@@ -80,12 +89,15 @@ function parseCsv(text: string, delimiter = ','): Grid {
 }
 
 const OLE_SIGNATURE = [0xd0, 0xcf, 0x11, 0xe0]
+/** Real .xlsx workbooks are ZIP archives ("PK"). */
+const ZIP_SIGNATURE = [0x50, 0x4b]
 
 async function readGrid(file: File): Promise<Grid> {
   if (/\.csv$/i.test(file.name)) return parseCsv((await file.text()).replace(/^\uFEFF/, ''))
-  if (/\.xls$/i.test(file.name)) {
-    // The line's report software saves tab-separated text with an .xls name, not a real Excel workbook.
-    const head = new Uint8Array(await file.slice(0, 4).arrayBuffer())
+  const head = new Uint8Array(await file.slice(0, 4).arrayBuffer())
+  const isZip = ZIP_SIGNATURE.every((byte, i) => head[i] === byte)
+  if (/\.xls$/i.test(file.name) || !isZip) {
+    // The line's report software saves tab-separated text with an .xls (or .xlsx) name, not a real Excel workbook.
     if (OLE_SIGNATURE.every((byte, i) => head[i] === byte)) throw new Error('Old binary .xls workbook')
     return parseCsv((await file.text()).replace(/^\uFEFF/, ''), '\t')
   }
@@ -194,18 +206,23 @@ function parseTesterReport(grid: Grid, fileName: string, existing: Map<string, P
   }
 }
 
-/** "21-12-2026 11:37:29" (day first) → ISO string (raw text if unreadable). */
+/** "21-12-2026 11:37:29" or "21-12-26 11:37" (day first; the module report uses a 2-digit year) → ISO string (raw text if unreadable). */
 function parseDayFirstDate(value: string): string | undefined {
   const text = value.trim()
   if (!text) return undefined
-  const match = text.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/)
+  const match = text.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/)
   if (!match) return text
   const [, day, month, year, hour = '0', minute = '0', second = '0'] = match
-  const date = new Date(+year, +month - 1, +day, +hour, +minute, +second)
+  const fullYear = year.length === 2 ? 2000 + +year : +year
+  const date = new Date(fullYear, +month - 1, +day, +hour, +minute, +second)
   return Number.isNaN(date.getTime()) ? text : date.toISOString()
 }
 
-/** Production line traceability report: Cell Code, Thickness, …, OCV_Value, IR_Value, …, Grading Conveyor Grade, NG Reasons. */
+/**
+ * Production line traceability report: Cell Code, Thickness, …, OCV_Value, IR_Value, …, Grading Conveyor Grade, NG Reasons.
+ * The module report adds a first column, Module Code, filled in only on the first cell of each module.
+ * The pack report adds Pack Code before it, filled in only on the first cell of each pack.
+ */
 function isTraceabilityReport(grid: Grid) {
   const header = grid[0]?.map(normalise) ?? []
   return header.includes('cellcode') && header.includes('ocvvalue') && header.includes('irvalue')
@@ -215,6 +232,8 @@ function parseTraceabilityReport(grid: Grid, fileName: string, existing: Map<str
   const header = grid[0].map(normalise)
   const col = (name: string) => header.indexOf(name)
   const columns = {
+    pack: col('packcode'),
+    module: col('modulecode'),
     cell: col('cellcode'),
     thickness: col('thickness'),
     testingPressure: col('testingpressure'),
@@ -234,17 +253,34 @@ function parseTraceabilityReport(grid: Grid, fileName: string, existing: Map<str
   const importedAt = new Date().toISOString()
   const seen = new Set<string>()
   const cellTypes = new Set<string>()
+  const modules = new Set<string>()
+  const packs = new Set<string>()
+  // Blank Pack / Module Code cells belong to the pack / module named above them.
+  let currentPack = ''
+  let currentModule = ''
   const rows = grid.slice(1).map((cells, index): ParsedRow => {
     const line = index + 2
     const get = (i: number) => (i >= 0 ? (cells[i] ?? '').trim() : '')
     const text = (i: number) => get(i) || undefined
+    if (get(columns.pack)) {
+      currentPack = get(columns.pack)
+      // A new pack starts a new module, so a module never runs on from the previous pack.
+      currentModule = ''
+    }
+    if (get(columns.module)) currentModule = get(columns.module)
+    const packCode = columns.pack >= 0 ? currentPack || undefined : undefined
+    const moduleCode = columns.module >= 0 ? currentModule || undefined : undefined
     const cell = get(columns.cell)
     if (!cell) return { line, error: 'Cell Code is empty' }
     // The line writes ERROR when it could not read the cell's barcode.
     if (/^error$/i.test(cell)) return { line, error: 'The line could not read this barcode (Cell Code is ERROR)' }
     const key = cell.toLowerCase()
     if (seen.has(key)) return { line, cell, error: `${cell} appears twice in the file` }
+    if (columns.pack >= 0 && !packCode) return { line, cell, error: 'No Pack Code above this cell' }
+    if (columns.module >= 0 && !moduleCode) return { line, cell, error: 'No Module Code above this cell' }
     seen.add(key)
+    if (moduleCode) modules.add(moduleCode)
+    if (packCode) packs.add(packCode)
 
     const traceability: TraceabilityResult = {
       thickness: toNumber(get(columns.thickness)),
@@ -266,13 +302,15 @@ function parseTraceabilityReport(grid: Grid, fileName: string, existing: Map<str
 
     const typeMatch = cell.match(/(100|150|230|314)AH/i)
     cellTypes.add(typeMatch?.[1] ?? '')
-    return { line, cell, existingId: existing.get(key)?.id, traceability }
+    return { line, cell, moduleCode, packCode, existingId: existing.get(key)?.id, traceability }
   })
 
   const [onlyType] = cellTypes
   return {
-    kind: 'traceability',
+    kind: columns.pack >= 0 ? 'pack' : columns.module >= 0 ? 'module' : 'traceability',
     rows,
+    moduleCount: columns.module >= 0 ? modules.size : undefined,
+    packCount: columns.pack >= 0 ? packs.size : undefined,
     detectedCellType: cellTypes.size === 1 ? pick(onlyType, CELL_TYPES) : undefined,
   }
 }
@@ -321,6 +359,18 @@ function parseEntriesTable(grid: Grid, existing: Map<string, ProductionEntry>): 
   return { kind: 'entries', rows }
 }
 
+/** Runs a database request, retrying twice: a write can fail briefly while db.json is locked (e.g. by OneDrive sync). */
+async function withRetry<T>(request: () => Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await request()
+    } catch (error) {
+      if (attempt >= 3) throw error
+      await new Promise((resolve) => setTimeout(resolve, 400 * attempt))
+    }
+  }
+}
+
 function downloadTemplate() {
   const url = URL.createObjectURL(new Blob([TEMPLATE], { type: 'text/csv' }))
   const link = document.createElement('a')
@@ -332,12 +382,14 @@ function downloadTemplate() {
 
 interface ImportEntriesModalProps {
   existingEntries: ProductionEntry[]
-  /** New entries, and existing entries that received test results. */
-  onImported: (created: ProductionEntry[], updated: ProductionEntry[]) => void
+  /** Opened from the Modules or Pack page: the copy is about module or pack reports. */
+  variant?: 'cells' | 'modules' | 'packs'
+  /** New entries, existing entries that received results, and the cells that could not be saved. */
+  onImported: (created: ProductionEntry[], updated: ProductionEntry[], failedCells: string[]) => void
   onClose: () => void
 }
 
-export default function ImportEntriesModal({ existingEntries, onImported, onClose }: ImportEntriesModalProps) {
+export default function ImportEntriesModal({ existingEntries, variant = 'cells', onImported, onClose }: ImportEntriesModalProps) {
   const [fileName, setFileName] = useState('')
   const [parsed, setParsed] = useState<ParsedFile | null>(null)
   const [error, setError] = useState('')
@@ -391,48 +443,72 @@ export default function ImportEntriesModal({ existingEntries, onImported, onClos
     setProgress(0)
     const created: ProductionEntry[] = []
     const updated: ProductionEntry[] = []
+    const failedCells: string[] = []
     const empcode = getSession()?.empcode ?? ''
-    try {
-      for (const row of validRows) {
+    // A row that still fails after retries is skipped and reported, so one bad write does not stop the rest.
+    for (const [index, row] of validRows.entries()) {
+      // Kept across the two steps below, so a retried save never creates the same cell twice.
+      let newId: string | undefined
+      try {
         if (row.traceability) {
-          const id = row.existingId ?? (await entriesApi.create({
+          newId = row.existingId ? undefined : (await withRetry(() => entriesApi.create({
             cell: row.cell!, chemistry, cellType, make, testingPersonEmployeeCode: empcode, helper: '',
-          })).id
-          const entry = await entriesApi.saveTraceability(id, row.traceability)
+          }))).id
+          const id = row.existingId ?? newId!
+          const entry = await withRetry(() => entriesApi.saveTraceability(id, row.traceability!, { moduleCode: row.moduleCode, packCode: row.packCode }))
           ;(row.existingId ? updated : created).push(entry)
         } else if (row.testResult && row.existingId) {
-          updated.push(await entriesApi.saveTestResult(row.existingId, row.testResult))
+          updated.push(await withRetry(() => entriesApi.saveTestResult(row.existingId!, row.testResult!)))
         } else if (row.testResult) {
-          created.push(await entriesApi.create({
+          created.push(await withRetry(() => entriesApi.create({
             cell: row.cell!, chemistry, cellType, make,
             testingPersonEmployeeCode: empcode, helper: '', testResult: row.testResult,
-          }))
+          })))
         } else {
-          created.push(await entriesApi.create(row.draft!))
+          created.push(await withRetry(() => entriesApi.create(row.draft!)))
         }
-        setProgress(created.length + updated.length)
+      } catch {
+        failedCells.push(row.cell ?? `row ${row.line}`)
       }
-      onImported(created, updated)
-    } catch {
-      const done = created.length + updated.length
-      setError(`Import stopped after ${done} of ${validRows.length} rows. Is the local database running?`)
-      if (done) onImported(created, updated)
-    } finally {
-      setImporting(false)
+      setProgress(index + 1)
     }
+    setImporting(false)
+    if (failedCells.length === validRows.length) {
+      setError('Nothing could be saved. Is the local database running? (npm run server)')
+      return
+    }
+    onImported(created, updated, failedCells)
   }
 
   const close = () => { if (!importing) onClose() }
   const busy = importing || reading
+  // The Pack page only takes pack reports: anything else would add cells without packs.
+  const wrongForPacks = variant === 'packs' && parsed != null && parsed.kind !== 'pack'
 
   return (
-    <Modal title="Import cell entries" eyebrow="CELL ENTRY" onClose={close}>
+    <Modal
+      title={variant === 'packs' ? 'Import pack report' : variant === 'modules' ? 'Import module report' : 'Import cell entries'}
+      eyebrow={variant === 'packs' ? 'PACK' : variant === 'modules' ? 'MODULES' : 'CELL ENTRY'}
+      onClose={close}
+    >
       <div className="import-dialog">
+        {variant === 'packs' ? (
+          <p className="import-hint">
+            Upload a <strong>pack traceability report</strong>: the line report with <strong>Pack Code</strong> and <strong>Module Code</strong> columns.
+            Each cell is added (or updated) with its line results and linked to its module and pack.
+          </p>
+        ) : variant === 'modules' ? (
+          <p className="import-hint">
+            Upload a <strong>module traceability report (.xls)</strong>: the line report with a <strong>Module Code</strong> column.
+            Each cell is added (or updated) with its line results and linked to its module.
+          </p>
+        ) : (
         <p className="import-hint">
-          Upload a <strong>line traceability report (.xls)</strong>, a <strong>charge/discharge tester report (.xlsx)</strong>, or a cell list (.xlsx or .csv) with the columns
+          Upload a <strong>line traceability or module report (.xls)</strong>, a <strong>charge/discharge tester report (.xlsx)</strong>, or a cell list (.xlsx or .csv) with the columns
           Cell, Chemistry, Cell Type, Make, and optionally Testing Person / Employee Code, Helper, Voltage and IR.
           <button type="button" className="import-template-link" onClick={downloadTemplate}><Download size={14} /> Download template</button>
         </p>
+        )}
 
         <label className={`import-drop ${busy ? 'import-drop--disabled' : ''}`}>
           <FileUp size={26} className="icon icon--blue" />
@@ -440,12 +516,28 @@ export default function ImportEntriesModal({ existingEntries, onImported, onClos
           <input type="file" accept=".xls,.xlsx,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={(event) => void handleFile(event)} disabled={busy} />
         </label>
 
-        {(parsed?.kind === 'tester' || parsed?.kind === 'traceability') && (
+        {variant === 'modules' && parsed && parsed.kind !== 'module' && parsed.kind !== 'pack' && (
+          <p className="import-hint">This file has no Module Code column, so its cells will not be linked to modules.</p>
+        )}
+
+        {wrongForPacks && (
+          <p className="entry-status entry-error" role="alert">
+            This file has no <strong>Pack Code</strong> column, so it has no packs to import.
+            {parsed?.kind === 'module' && <> Its first column is Module Code: it is a module report, whatever its name says. Import it from Modules.</>}
+            {' '}Choose the report whose first column is <strong>Pack Code</strong>.
+          </p>
+        )}
+
+        {parsed && parsed.kind !== 'entries' && !wrongForPacks && (
           <>
             <p className="import-hint">
               {parsed.kind === 'tester'
                 ? <>Tester report: results from step <strong>{parsed.step}</strong>.</>
-                : <>Traceability report: thickness, laser, OCV-IR and grade for each cell. Cells that passed OCV-IR are graded with their OCV and IR.</>}
+                : parsed.kind === 'pack'
+                  ? <>Pack report: <strong>{parsed.packCount} {parsed.packCount === 1 ? 'pack' : 'packs'}</strong> with <strong>{parsed.moduleCount} {parsed.moduleCount === 1 ? 'module' : 'modules'}</strong>, and thickness, laser, OCV-IR and grade for each cell.</>
+                : parsed.kind === 'module'
+                  ? <>Module report: <strong>{parsed.moduleCount} {parsed.moduleCount === 1 ? 'module' : 'modules'}</strong>, with thickness, laser, OCV-IR and grade for each cell.</>
+                  : <>Traceability report: thickness, laser, OCV-IR and grade for each cell. Cells that passed OCV-IR are graded with their OCV and IR.</>}
               {' '}Choose the details for the new cells in this file.
             </p>
             <div className="import-batch-fields">
@@ -468,7 +560,7 @@ export default function ImportEntriesModal({ existingEntries, onImported, onClos
           </>
         )}
 
-        {rows.length > 0 && (
+        {rows.length > 0 && !wrongForPacks && (
           <div className="group-summary">
             <div><span>Rows</span><strong>{rows.length}</strong></div>
             <div><span>New</span><strong>{newCount}</strong></div>
@@ -477,11 +569,11 @@ export default function ImportEntriesModal({ existingEntries, onImported, onClos
           </div>
         )}
 
-        {updateCount > 0 && (
-          <p className="import-hint">{updateCount} {updateCount === 1 ? 'barcode is' : 'barcodes are'} already in the list: their {parsed?.kind === 'traceability' ? 'line results' : 'test results'} will be added to the existing {updateCount === 1 ? 'entry' : 'entries'}.</p>
+        {updateCount > 0 && !wrongForPacks && (
+          <p className="import-hint">{updateCount} {updateCount === 1 ? 'barcode is' : 'barcodes are'} already in the list: their {parsed?.kind === 'traceability' || parsed?.kind === 'module' || parsed?.kind === 'pack' ? 'line results' : 'test results'} will be added to the existing {updateCount === 1 ? 'entry' : 'entries'}.</p>
         )}
 
-        {invalidRows.length > 0 && (
+        {invalidRows.length > 0 && !wrongForPacks && (
           <ul className="import-errors" aria-label="Rows that will be skipped">
             {invalidRows.map((row) => (
               <li key={row.line}><CircleAlert size={14} /> Row {row.line}: {row.error}</li>
@@ -493,7 +585,7 @@ export default function ImportEntriesModal({ existingEntries, onImported, onClos
 
         <div className="entry-form-actions">
           <button className="entry-cancel" type="button" onClick={close} disabled={importing}>Cancel</button>
-          <button className="entry-submit add-entry-button" type="button" onClick={() => void runImport()} disabled={busy || !validRows.length}>
+          <button className="entry-submit add-entry-button" type="button" onClick={() => void runImport()} disabled={busy || !validRows.length || wrongForPacks}>
             <Upload size={16} /> {importing ? `Importing ${progress}/${validRows.length}…` : `Import ${validRows.length || ''} ${validRows.length === 1 ? 'row' : 'rows'}`}
           </button>
         </div>

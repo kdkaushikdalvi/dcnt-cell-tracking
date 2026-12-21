@@ -14,7 +14,7 @@ export default function CellGroupsPage() {
   const [loadError, setLoadError] = useState('')
   const [query, setQuery] = useState('')
   const [notice, setNotice] = useState('')
-  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set())
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
   // Rename in place: one group at a time.
   const [renamingId, setRenamingId] = useState<string | null>(null)
   const [renameValue, setRenameValue] = useState('')
@@ -63,7 +63,7 @@ export default function CellGroupsPage() {
   const totalCells = groups.reduce((sum, group) => sum + group.entryIds.filter((id) => entriesById.has(id)).length, 0)
 
   function toggleCollapsed(id: string) {
-    setCollapsed((current) => {
+    setExpanded((current) => {
       const next = new Set(current)
       if (next.has(id)) next.delete(id)
       else next.add(id)
@@ -156,7 +156,7 @@ export default function CellGroupsPage() {
           ) : (
             <div className="group-list">
               {groupCards.map(({ group, cells }) => {
-                const isCollapsed = collapsed.has(group.id)
+                const isCollapsed = !expanded.has(group.id)
                 const bodyId = `group-body-${group.id}`
                 return (
                   <section key={group.id} className={`group-section ${isCollapsed ? 'is-collapsed' : ''}`} aria-label={group.name}>

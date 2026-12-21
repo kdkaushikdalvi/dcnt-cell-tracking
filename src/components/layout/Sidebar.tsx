@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Boxes, ChevronLeft, ClipboardList, MoreHorizontal, Route, X } from 'lucide-react'
+import { ChevronLeft, ClipboardList, Layers, MoreHorizontal, Package, Route, X } from 'lucide-react'
 import BrandLogo from '../BrandLogo'
 import { getSession, getUserInitials } from '../../lib/session'
 
@@ -39,11 +39,14 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapsed }:
 
       <div className="nav-label">WORKSPACE</div>
       <nav className="main-nav">
-        <NavLink to="/" end className="nav-item" onClick={onClose} title={collapsed ? 'Cell Entry' : undefined}>
-          <span className="icon-chip icon-chip--blue"><ClipboardList size={20} /></span><span className="nav-text">Cell Entry</span>
+        <NavLink to="/" end className="nav-item" onClick={onClose} title={collapsed ? 'Cells' : undefined}>
+          <span className="icon-chip icon-chip--blue"><ClipboardList size={20} /></span><span className="nav-text">Cells</span>
         </NavLink>
-        <NavLink to="/cell-groups" className="nav-item" onClick={onClose} title={collapsed ? 'Cell Groups' : undefined}>
-          <span className="icon-chip icon-chip--orange"><Boxes size={20} /></span><span className="nav-text">Cell Groups</span>
+        <NavLink to="/modules" className="nav-item" onClick={onClose} title={collapsed ? 'Modules' : undefined}>
+          <span className="icon-chip icon-chip--pink"><Layers size={20} /></span><span className="nav-text">Modules</span>
+        </NavLink>
+        <NavLink to="/packs" className="nav-item" onClick={onClose} title={collapsed ? 'Pack' : undefined}>
+          <span className="icon-chip icon-chip--orange"><Package size={20} /></span><span className="nav-text">Pack</span>
         </NavLink>
         <NavLink to="/config-line" className="nav-item" onClick={onClose} title={collapsed ? 'Config Line' : undefined}>
           <span className="icon-chip icon-chip--teal"><Route size={20} /></span><span className="nav-text">Config Line</span>

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, ChevronLeft, ChevronRight, ClipboardList, Pencil, Plus, RefreshCw, Search, Trash2, Upload } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, ClipboardList, Pencil, RefreshCw, Search, Trash2, Upload } from 'lucide-react'
 import Modal from '../Modal'
-import CellEntryForm from './CellEntryForm'
 import ImportEntriesModal from './ImportEntriesModal'
 import { entriesApi, groupsApi } from '../../services/api'
 import { formatDateTime, formatReading } from '../../lib/format'
@@ -29,7 +28,6 @@ export default function CellEntries() {
   const [entries, setEntries] = useState<ProductionEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
-  const [modalOpen, setModalOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [lastAddedId, setLastAddedId] = useState<string | null>(null)
   const [notice, setNotice] = useState<ReactNode>('')
@@ -76,22 +74,13 @@ export default function CellEntries() {
     return () => window.clearTimeout(timer)
   }, [notice])
 
-  const closeModal = useCallback(() => setModalOpen(false), [])
-
-  function handleSaved(entry: ProductionEntry) {
-    setEntries((current) => [entry, ...current])
-    setLastAddedId(entry.id)
-    setNotice('Entry added')
-    setQuery('')
-    setModalOpen(false)
-  }
-
-  function handleImported(created: ProductionEntry[], updated: ProductionEntry[]) {
+  function handleImported(created: ProductionEntry[], updated: ProductionEntry[], failedCells: string[]) {
     const byId = new Map(updated.map((entry) => [entry.id, entry]))
     setEntries((current) => [...[...created].reverse(), ...current.map((entry) => byId.get(entry.id) ?? entry)])
     const parts = [
       created.length && `${created.length} ${created.length === 1 ? 'entry' : 'entries'} imported`,
       updated.length && `${updated.length} updated with test results`,
+      failedCells.length && `${failedCells.length} could not be saved: import the file again`,
     ].filter(Boolean)
     setNotice(parts.join(' · ') || 'Nothing imported')
     setQuery('')
@@ -213,7 +202,7 @@ export default function CellEntries() {
     const term = query.trim().toLowerCase()
     if (!term) return entries
     return entries.filter((entry) =>
-      [entry.cell, entry.chemistry, entry.cellType, entry.make, entry.testingPersonEmployeeCode, entry.helper]
+      [entry.cell, entry.chemistry, entry.cellType, entry.make, entry.testingPersonEmployeeCode, entry.helper, entry.moduleCode ?? '', entry.packCode ?? '']
         .some((value) => value.toLowerCase().includes(term)),
     )
   }, [entries, query])
@@ -230,12 +219,11 @@ export default function CellEntries() {
     <section className="entry-content">
       <div className="entries-heading">
         <div className="page-heading">
-          <h1>Cell Entry</h1>
+          <h1>Cells</h1>
         </div>
         <div className="entries-heading-actions">
-          <button className="entry-cancel delete-all-button" onClick={() => setWipeOpen(true)} disabled={!entries.length && !groups.length} title={entries.length || groups.length ? 'Delete every cell entry and group' : 'There is no data to delete'}><Trash2 size={18} /> Delete all data</button>
-          <button className="entry-cancel import-data-button" onClick={() => setImportOpen(true)}><Upload size={18} /> Import data</button>
-          <button className="entry-submit add-entry-button" onClick={() => setModalOpen(true)}><Plus size={18} /> Add cell entry</button>
+          <button className="entry-cancel delete-all-button" onClick={() => setWipeOpen(true)} disabled={!entries.length && !groups.length} title={entries.length || groups.length ? 'Delete every cell entry and group' : 'There is no data to delete'}><Trash2 size={18} /> Delete all</button>
+          <button className="entry-submit import-data-button" onClick={() => setImportOpen(true)}><Upload size={18} /> Import data</button>
         </div>
       </div>
 
@@ -260,7 +248,7 @@ export default function CellEntries() {
           <div className="entries-state">
             <div className="empty-state-icon icon-chip icon-chip--blue"><ClipboardList size={24} /></div>
             <strong>{entries.length ? 'No cells to show' : 'No cells yet'}</strong>
-            <span>{entries.length ? <>See them in <Link to="/cell-groups">Cell Groups</Link>, or add a new cell.</> : 'Click “Add cell entry” to add the first one.'}</span>
+            <span>{entries.length ? <>See them in <Link to="/cell-groups">Cell Groups</Link>.</> : 'Click “Import data” to add cells from a report or list.'}</span>
           </div>
         ) : visibleEntries.length === 0 ? (
           <div className="entries-state">No cells match “{query}”.</div>
@@ -313,12 +301,6 @@ export default function CellEntries() {
           </div>
         )}
       </div>
-
-      {modalOpen && (
-        <Modal title="Add cell entry" onClose={closeModal}>
-          <CellEntryForm onSaved={handleSaved} onCancel={closeModal} />
-        </Modal>
-      )}
 
       {wipeOpen && (
         <Modal title="Delete all data?" onClose={closeWipe}>
@@ -385,6 +367,8 @@ export default function CellEntries() {
                 <div><dt>Make</dt><dd>{viewingEntry.make}</dd></div>
                 <div><dt>Testing Person / Employee Code</dt><dd>{viewingEntry.testingPersonEmployeeCode}</dd></div>
                 <div><dt>Helper</dt><dd>{viewingEntry.helper || '—'}</dd></div>
+                {viewingEntry.moduleCode && <div><dt>Module</dt><dd><Link to="/modules">{viewingEntry.moduleCode}</Link></dd></div>}
+                {viewingEntry.packCode && <div><dt>Pack</dt><dd><Link to="/packs">{viewingEntry.packCode}</Link></dd></div>}
                 <div><dt>Voltage</dt><dd>{formatReading(viewingEntry.voltage, 'V')}</dd></div>
                 <div><dt>IR</dt><dd>{formatReading(viewingEntry.ir, 'mΩ')}</dd></div>
                 <div><dt>Date and Time</dt><dd>{formatDateTime(viewingEntry.dateTime)}</dd></div>

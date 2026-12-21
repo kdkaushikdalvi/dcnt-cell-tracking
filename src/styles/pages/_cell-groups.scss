@@ -176,3 +176,25 @@
     transition: none;
   }
 }
+
+// Modules page: OK / NG badge for a module and for each cell's grade.
+.grade-pill {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+
+  &--ok {
+    background: #e7f6ec;
+    color: #16a34a;
+  }
+
+  &--ng {
+    background: #fdecea;
+    color: #dc2626;
+  }
+}
