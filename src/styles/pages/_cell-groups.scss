@@ -1,0 +1,178 @@
+@use '../abstracts' as *;
+
+// Cell Groups page: one collapsible section per group.
+.group-list {
+  display: grid;
+}
+
+.group-section {
+  border-bottom: 1px solid $border-soft;
+  animation: fade-in 0.2s ease-out;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.group-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+
+  @include down(md) {
+    flex-wrap: wrap;
+  }
+}
+
+.group-collapse {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: $text-muted;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  svg {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &:hover {
+    background: #eef2f8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 1px;
+  }
+
+  .is-collapsed & svg {
+    transform: rotate(-90deg);
+  }
+}
+
+.group-title {
+  min-width: 0;
+  flex: 1;
+
+  h2 {
+    margin: 0;
+    overflow: hidden;
+    color: $text-strong;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: $text-subtle;
+    font-size: var(--fs-xs);
+  }
+}
+
+.group-rename {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+
+  input {
+    height: 32px;
+    min-width: 0;
+    width: 240px;
+    padding: 0 10px;
+    border: 1px solid $border;
+    border-radius: 7px;
+    color: $text-strong;
+    font: inherit;
+    font-weight: 600;
+    outline: none;
+
+    &:focus {
+      @include focus-ring;
+    }
+  }
+}
+
+.group-rename-error {
+  width: 100%;
+  color: $error-text;
+  font-size: var(--fs-xs);
+}
+
+.group-stats {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+
+  div {
+    display: grid;
+    gap: 2px;
+  }
+
+  dt {
+    color: $text-subtle;
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    color: $text-strong;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @include down(md) {
+    order: 5;
+    width: 100%;
+    padding-left: 42px;
+  }
+}
+
+// Collapse animates the height via grid rows (0fr ↔ 1fr).
+.group-section-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+  .is-collapsed & {
+    grid-template-rows: 0fr;
+  }
+}
+
+.group-section-inner {
+  min-height: 0;
+  overflow: hidden;
+
+  .entries-table-wrap {
+    margin: 0 18px 16px;
+    border: 1px solid #e6eaf0;
+    border-radius: 10px;
+  }
+}
+
+.group-empty {
+  margin: 0 18px 16px;
+  color: $text-muted;
+  font-size: var(--fs-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group-section-body,
+  .group-collapse svg {
+    transition: none;
+  }
+}

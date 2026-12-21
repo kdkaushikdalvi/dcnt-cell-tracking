@@ -258,6 +258,17 @@
     color: $text-muted;
   }
 
+  .cell-reading {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: $text-strong;
+    white-space: nowrap;
+  }
+
+  .cell-empty {
+    color: $text-subtle;
+  }
+
   .cell-actions {
     width: 1%;
     padding-top: 6px;
@@ -276,19 +287,137 @@
   font-weight: 600;
 }
 
+// ---------- Pagination ----------
+.entries-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 12px 16px;
+  border-top: 1px solid #e6eaf0;
+  color: $text-muted;
+  font-size: var(--fs-sm);
+
+  strong {
+    color: $text-strong;
+    font-weight: 600;
+  }
+}
+
+.pagination-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  select {
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid $border;
+    border-radius: 7px;
+    background: #fff;
+    color: $text-strong;
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.pagination-pages {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+
+  @include down(sm) {
+    margin-left: 0;
+  }
+}
+
+.page-button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: $text-body;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: #eef2f8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    color: #c3c9d2;
+    cursor: default;
+  }
+
+  &.page-current {
+    background: var(--brand-navy);
+    border-color: var(--brand-navy);
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+.page-gap {
+  padding: 0 4px;
+  color: $text-subtle;
+}
+
 // Briefly highlight a newly added row.
 .row-new {
   animation: row-flash 4s ease;
 }
 
-// Shares .icon-button; must come after it.
-.row-delete {
-  color: #9aa3b0;
+// Row actions: edit / delete. Share .icon-button; must come after it.
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.row-action {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
 
   &:hover,
   &:focus-visible {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 1px;
+  }
+
+  &--edit {
+    color: #ea7a00;
+
+    &:hover,
+    &:focus-visible {
+      background: #fff1e0;
+    }
+  }
+
+  &--delete {
     color: $danger;
-    background: $danger-soft;
+
+    &:hover,
+    &:focus-visible {
+      background: $danger-soft;
+    }
   }
 }
 
@@ -358,7 +487,7 @@
   }
 }
 
-// ---------- Heading actions (Start grading + Add cell entry) ----------
+// ---------- Heading actions ----------
 .entries-heading-actions {
   display: flex;
   align-items: center;
@@ -368,141 +497,6 @@
     flex-direction: column;
     align-items: stretch;
   }
-}
-
-// Shares .entry-cancel; must come after it (components/buttons).
-.start-grading-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  white-space: nowrap;
-  border-color: #ffd29a;
-  background: var(--brand-orange-soft);
-  color: #b35f00;
-
-  &:hover {
-    background: #ffe7c4;
-    border-color: #ffbe6b;
-  }
-}
-
-// ---------- Grading modal ----------
-.grading-header-actions {
-  display: flex;
-  gap: 8px;
-
-  .scan-button {
-    min-height: 38px;
-    white-space: nowrap;
-  }
-
-  // Very narrow screens: icon-only buttons.
-  @include down(xs) {
-    .scan-button {
-      width: 38px;
-      padding: 0;
-    }
-    .scan-button span {
-      display: none;
-    }
-  }
-}
-
-.grading-body {
-  min-height: 220px;
-  display: grid;
-}
-
-.grading-empty {
-  place-self: center;
-  max-width: 340px;
-  padding: 24px 12px;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  text-align: center;
-  color: $text-muted;
-  font-size: var(--fs-sm);
-
-  strong {
-    color: $text-strong;
-    font-size: var(--fs-md);
-  }
-
-  b {
-    color: $text-body;
-  }
-}
-
-.grading-empty-icon {
-  width: 56px;
-  height: 56px;
-  margin-bottom: 4px;
-  display: grid;
-  place-items: center;
-  border-radius: 16px;
-  background: var(--brand-orange-soft);
-  color: #b35f00;
-}
-
-.grading-empty--warn .grading-empty-icon {
-  background: $danger-soft;
-  color: $danger-dark;
-}
-
-.grading-spinner {
-  color: var(--brand-navy);
-  animation: spin 0.8s linear infinite;
-}
-
-.grading-code {
-  font-family: var(--font-mono);
-  overflow-wrap: anywhere;
-}
-
-.grading-entry {
-  align-self: start;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  animation: pop-in 0.18s ease-out;
-
-  @include down(sm) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.grading-cell {
-  min-width: 0;
-  padding: 12px 14px;
-  display: grid;
-  gap: 4px;
-  border: 1px solid $border-soft;
-  border-radius: 10px;
-  background: #f8fafc;
-
-  &--hero {
-    grid-column: 1 / -1;
-    border-color: #ffd29a;
-    background: var(--brand-orange-soft);
-
-    .grading-cell-value {
-      font-size: var(--fs-xl);
-    }
-  }
-}
-
-.grading-cell-label {
-  color: $text-muted;
-  font-size: var(--fs-xs);
-}
-
-.grading-cell-value {
-  color: $text-strong;
-  font-size: var(--fs-md);
-  font-weight: 700;
-  overflow-wrap: anywhere;
 }
 
 // ---------- Blank page (Cell Groups) ----------
@@ -574,72 +568,302 @@
   text-transform: uppercase;
 }
 
-.grading-info {
-  margin: 0;
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  color: $text-muted;
-  font-size: var(--fs-xs);
-
-  svg {
-    flex-shrink: 0;
-  }
-
-  b {
-    color: $text-body;
-    font-weight: 600;
-  }
-
-  &--present svg {
-    color: #16a34a;
-  }
-
-  &--new svg {
-    color: #2563eb;
-  }
-}
-
-.grading-empty-icon--new {
-  background: #e8f0fe;
-  color: #2563eb;
-}
-
-// Shares .entry-submit; must come after it (components/buttons).
-.grading-add-button {
-  margin-top: 8px;
+// ---------- Make group: selection mode ----------
+// Share .entry-cancel / .entry-submit; must come after them (components/buttons).
+.make-group-button,
+.create-group-button,
+.entries-heading-actions .entry-cancel {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  white-space: nowrap;
+}
+
+.make-group-button {
+  border-color: #d9c8fb;
+  background: #f1eafe;
+  color: #5b21b6;
+
+  &:hover {
+    background: #e7dcfd;
+    border-color: #c4a8f8;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.create-group-button {
+  background: #7c3aed;
+  animation: pop-in 0.18s ease-out;
+
+  &:hover {
+    background: #6d28d9;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.selection-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-bottom: 1px solid #e4d8fc;
+  background: #f8f5ff;
+  color: #4c1d95;
+  font-size: var(--fs-sm);
+  animation: fade-in 0.2s ease-out;
+
+  svg {
+    flex-shrink: 0;
+    color: #7c3aed;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.selection-clear {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6d28d9;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #ede4fd;
+  }
+}
+
+.select-box {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  display: block;
+  accent-color: #7c3aed;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+.entries-table {
+  .cell-select {
+    width: 1%;
+    padding-right: 4px;
+  }
+
+  .row-selected,
+  .row-selected:hover {
+    background: #f4eefe;
+  }
+
+  .row-unselectable {
+    color: #a3abb7;
+
+    .cell-strong {
+      color: #8d97a6;
+    }
+  }
+}
+
+// ---------- Create group dialog ----------
+.group-create-form {
+  display: grid;
+  gap: 16px;
+}
+
+.group-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid #e4d8fc;
+  border-radius: 10px;
+  background: #e4d8fc;
+
+  div {
+    display: grid;
+    gap: 4px;
+    padding: 10px 12px;
+    background: #f8f5ff;
+  }
+
+  span {
+    color: $text-muted;
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: #4c1d95;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.group-cell-list {
+  max-height: 200px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid $border-soft;
+  border-radius: 10px;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    font-size: var(--fs-sm);
+
+    & + li {
+      border-top: 1px solid $border-soft;
+    }
+  }
+}
+
+.group-cell-id {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--brand-navy);
+  font-weight: 600;
+}
+
+.group-cell-reading {
+  flex-shrink: 0;
+  color: $text-muted;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-create-hint {
+  margin: 0;
+  color: $text-muted;
+  font-size: var(--fs-sm);
+}
+
+// ---------- Import data ----------
+// Shares .entry-cancel; must come after it (components/buttons).
+.import-data-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.import-dialog {
+  display: grid;
+  gap: 16px;
+}
+
+.import-hint {
+  margin: 0;
+  color: #5b6b80;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.import-template-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1d6fd8;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; }
+}
+
+.import-drop {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 16px;
+  border: 2px dashed #c9d3e0;
+  border-radius: 12px;
+  background: #f7f9fc;
+  color: #34465c;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  word-break: break-all;
+
+  &:hover { border-color: #1d6fd8; background: #f0f6ff; }
+
+  input { display: none; }
+
+  &--disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.import-errors {
+  display: grid;
+  gap: 6px;
+  max-height: 160px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #b42318;
+  font-size: 0.85rem;
+  list-style: none;
+
+  li { display: flex; align-items: center; gap: 6px; }
+}
+
+.import-batch-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 
   @include down(sm) {
-    width: auto;
-  }
-}
-
-.grading-result {
-  align-self: start;
-  display: grid;
-  gap: 18px;
-}
-
-.grading-form {
-  padding-top: 18px;
-  border-top: 1px dashed $border;
-
-  .entry-form-footer {
-    margin-top: 18px;
-  }
-}
-
-.grading-form-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 16px;
-
-  @include down(xs) {
     grid-template-columns: 1fr;
+  }
+}
+
+.entry-details-heading {
+  margin: 20px 0 10px;
+  color: #34465c;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+// Shares .entry-cancel; must come after it (components/buttons).
+.delete-all-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-color: #f5c2c0;
+  color: #b42318;
+
+  &:hover:not(:disabled) {
+    background: #fff5f5;
+    border-color: #ef9a96;
   }
 }

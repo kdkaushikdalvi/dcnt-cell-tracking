@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Boxes, ChevronLeft, ClipboardList, MoreHorizontal, X } from 'lucide-react'
+import { Boxes, ChevronLeft, ClipboardList, MoreHorizontal, Route, X } from 'lucide-react'
 import BrandLogo from '../BrandLogo'
 import { getSession, getUserInitials } from '../../lib/session'
 
@@ -44,6 +44,9 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapsed }:
         </NavLink>
         <NavLink to="/cell-groups" className="nav-item" onClick={onClose} title={collapsed ? 'Cell Groups' : undefined}>
           <span className="icon-chip icon-chip--orange"><Boxes size={20} /></span><span className="nav-text">Cell Groups</span>
+        </NavLink>
+        <NavLink to="/config-line" className="nav-item" onClick={onClose} title={collapsed ? 'Config Line' : undefined}>
+          <span className="icon-chip icon-chip--teal"><Route size={20} /></span><span className="nav-text">Config Line</span>
         </NavLink>
       </nav>
 

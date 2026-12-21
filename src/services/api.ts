@@ -1,4 +1,4 @@
-import type { LocalUser, LocalUserDraft, ProductionEntry, ProductionEntryDraft } from '../types'
+import type { CellGroup, LocalUser, LocalUserDraft, ProductionEntry, ProductionEntryDraft, RouteLine, RouteLineDraft, TestResult, TraceabilityResult } from '../types'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001'
 
@@ -38,10 +38,16 @@ export const entriesApi = {
       method: 'PATCH',
       body: JSON.stringify(draft),
     }),
-  saveGrading: (id: string, grading: { voltage: number; ir: number }) =>
+  saveTestResult: (id: string, testResult: TestResult) =>
     request<ProductionEntry>(`/formEntries/${encodeURIComponent(id)}`, {
       method: 'PATCH',
-      body: JSON.stringify({ ...grading, gradedAt: new Date().toISOString() }),
+      body: JSON.stringify({ testResult }),
+    }),
+  /** Stores a traceability row from the production line report. */
+  saveTraceability: (id: string, traceability: TraceabilityResult) =>
+    request<ProductionEntry>(`/formEntries/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ traceability }),
     }),
   create: (draft: ProductionEntryDraft) => {
     const now = new Date().toISOString()
@@ -50,4 +56,31 @@ export const entriesApi = {
       body: JSON.stringify({ ...draft, id: crypto.randomUUID(), dateTime: now, createdAt: now }),
     })
   },
+}
+
+export const groupsApi = {
+  list: () => request<CellGroup[]>('/cellGroups?_sort=createdAt&_order=desc'),
+  create: (group: Pick<CellGroup, 'name' | 'entryIds' | 'createdBy'>) =>
+    request<CellGroup>('/cellGroups', {
+      method: 'POST',
+      body: JSON.stringify({ ...group, id: crypto.randomUUID(), createdAt: new Date().toISOString() }),
+    }),
+  rename: (id: string, name: string) =>
+    request<CellGroup>(`/cellGroups/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ name }) }),
+  remove: (id: string) => request<void>(`/cellGroups/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+}
+
+export const routesApi = {
+  list: () => request<RouteLine[]>('/routeLines?_sort=createdAt&_order=asc'),
+  create: (draft: RouteLineDraft & Pick<RouteLine, 'createdBy'>) =>
+    request<RouteLine>('/routeLines', {
+      method: 'POST',
+      body: JSON.stringify({ ...draft, id: crypto.randomUUID(), createdAt: new Date().toISOString() }),
+    }),
+  update: (id: string, draft: RouteLineDraft) =>
+    request<RouteLine>(`/routeLines/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ ...draft, updatedAt: new Date().toISOString() }),
+    }),
+  remove: (id: string) => request<void>(`/routeLines/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 }

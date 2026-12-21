@@ -20,9 +20,75 @@ export interface ProductionEntry {
   voltage?: number
   ir?: number
   gradedAt?: string
+  // Imported from a charge/discharge tester report.
+  testResult?: TestResult
+  // Imported from a line traceability report (thickness, laser, OCV-IR, grading conveyor).
+  traceability?: TraceabilityResult
   dateTime: string
   createdAt: string
 }
 
+/** Key results for one cell from a charge/discharge tester report (.xlsx). */
+export interface TestResult {
+  cabinet: string
+  channel: string
+  startedAt?: string
+  endedAt?: string
+  /** The discharge step the readings come from, e.g. "6:(1-6) CC DChg". */
+  step: string
+  capacityAh: number
+  energyWh?: number
+  endVoltage?: number
+  sourceFile: string
+  importedAt: string
+}
+
+/** One cell's row from the production line's traceability report (.xls). */
+export interface TraceabilityResult {
+  thickness?: number
+  testingPressure?: number
+  thicknessResult?: string
+  thicknessAt?: string
+  laserResult?: string
+  laserAt?: string
+  ocv?: number
+  ir?: number
+  ocvIrResult?: string
+  ocvIrAt?: string
+  /** Grading conveyor grade, e.g. "GRADE2" or "NG". */
+  grade?: string
+  gradeAt?: string
+  ngReasons?: string
+  sourceFile: string
+  importedAt: string
+}
+
 // dateTime is stamped automatically when the entry is saved.
 export type ProductionEntryDraft = Omit<ProductionEntry, 'id' | 'createdAt' | 'dateTime'>
+
+/** A named set of graded cells, made from the Cell Entry list. */
+export interface CellGroup {
+  id: string
+  name: string
+  entryIds: string[]
+  createdBy: string
+  createdAt: string
+}
+
+/** One station on a production route, e.g. "Compression". */
+export interface RouteStep {
+  id: string
+  name: string
+}
+
+/** A configured production line: its stations, in the order work flows through them. */
+export interface RouteLine {
+  id: string
+  name: string
+  steps: RouteStep[]
+  createdBy: string
+  createdAt: string
+  updatedAt?: string
+}
+
+export type RouteLineDraft = Pick<RouteLine, 'name' | 'steps'>

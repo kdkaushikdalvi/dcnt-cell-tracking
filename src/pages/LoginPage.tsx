@@ -1,8 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/BrandLogo'
-import { usersApi } from '../services/api'
-import { hashPassword } from '../lib/auth'
 import { saveSession } from '../lib/session'
 
 export default function LoginPage() {
@@ -17,12 +15,8 @@ export default function LoginPage() {
     setError('')
     setSaving(true)
     try {
-      const user = await usersApi.findByEmpcode(empcode.trim())
-      if (!user || user.passwordHash !== await hashPassword(password)) {
-        setError('Employee code or password is incorrect.')
-        return
-      }
-      saveSession(user)
+      // UI preview mode: authentication is local and does not depend on db.json.
+      saveSession({ id: `mock-${empcode.trim() || 'user'}`, name: empcode.trim() || 'Demo User', empcode: empcode.trim() || 'demo' })
       navigate('/', { replace: true })
     } catch {
       setError('Could not sign in. Please check your details and try again.')

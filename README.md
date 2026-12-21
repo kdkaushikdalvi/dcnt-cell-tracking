@@ -12,10 +12,10 @@ Install dependencies, then start the frontend and JSON API together:
 
 ```sh
 npm install
-npm run dev:all
+npm run dev
 ```
 
-Open the Vite URL printed in the terminal (usually `http://localhost:5173`). The API runs at `http://localhost:3001`. To run either process separately, use `npm run dev` and `npm run server` in two terminals.
+Open the Vite URL printed in the terminal (usually `http://localhost:5173`). The API runs at `http://localhost:3001`. To run either process separately, use `npm run dev:static` and `npm run server` in two terminals.
 
 ## Build
 

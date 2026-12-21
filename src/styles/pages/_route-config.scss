@@ -1,0 +1,145 @@
+@use '../abstracts' as *;
+
+// Route Config page: each line is a row of numbered stations joined by a track.
+.route-list {
+  display: grid;
+}
+
+.route-line {
+  padding: 16px 18px 20px;
+  border-bottom: 1px solid $border-soft;
+  animation: fade-in 0.2s ease-out;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.route-line-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.route-flow {
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+  overflow-x: auto;
+
+  @include down(md) {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.route-station {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  text-align: center;
+
+  // Track to the next station.
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: calc(50% + 20px);
+    right: calc(-50% + 20px);
+    height: 2px;
+    background: #9fd9d3;
+  }
+
+  @include down(md) {
+    flex-direction: row;
+    min-width: 0;
+    text-align: left;
+
+    &:not(:last-child)::after {
+      top: 34px;
+      left: 21px;
+      right: auto;
+      width: 2px;
+      height: 10px;
+    }
+  }
+}
+
+.route-station-num {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #0d9488;
+  border-radius: 50%;
+  background: #e1f5f3;
+  color: #0d9488;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.route-station-name {
+  color: $text-strong;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+// ---------- Editor ----------
+.route-form {
+  display: grid;
+  gap: 18px;
+  min-width: min(520px, 100%);
+
+  .entry-form-footer {
+    margin-top: 4px;
+  }
+}
+
+.route-step-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-step-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  .entry-field & input {
+    flex: 1;
+    height: 40px;
+  }
+
+  .icon-button {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.route-add-step {
+  justify-self: start;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
