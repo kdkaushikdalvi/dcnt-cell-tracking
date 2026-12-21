@@ -1,6 +1,7 @@
 import type { CellGroup, LocalUser, LocalUserDraft, ProductionEntry, ProductionEntryDraft, RouteLine, RouteLineDraft, TestResult, TraceabilityResult } from '../types'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001'
+// Dev: the separate json-server. Production build: the same server, under /api (see server.js).
+const API_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '/api')
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {

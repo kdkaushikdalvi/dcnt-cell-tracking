@@ -24,3 +24,9 @@ npm run build
 ```
 
 The API URL can be changed with `VITE_API_URL` (defaults to `http://localhost:3001`).
+
+## Deploy (Render)
+
+`npm start` runs `server.js`, which serves the built app and the JSON API (under `/api`) on one port. `render.yaml` describes a free Render web service for it: in Render, choose **New → Blueprint**, pick this GitHub repository, and apply. Each push to `main` redeploys.
+
+The deployed app keeps its own database in `deploy-db.json`, which starts empty (register a user first). On Render's free plan that file is wiped on every redeploy or restart; attach a persistent disk and point `DB_FILE` at it to keep data.
