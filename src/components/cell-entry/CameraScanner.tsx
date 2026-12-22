@@ -20,9 +20,12 @@ interface CameraScannerProps {
   onClose: () => void
   eyebrow?: string
   help?: string
+  continuous?: boolean
+  /** Shown inside the dialog, e.g. the last code that was sent. */
+  status?: string
 }
 
-export default function CameraScanner({ onDetected, onClose, eyebrow = 'CELL ENTRY', help = 'Point the camera at a code. Cell will fill automatically.' }: CameraScannerProps) {
+export default function CameraScanner({ onDetected, onClose, eyebrow = 'SORTED CELLS', help = 'Point the camera at a code. Cell will fill automatically.', continuous = false, status }: CameraScannerProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [error, setError] = useState('')
   // Keep the latest callback in a ref so parent re-renders don't restart the camera.
@@ -34,10 +37,15 @@ export default function CameraScanner({ onDetected, onClose, eyebrow = 'CELL ENT
     let stream: MediaStream | undefined
     let timer: number | undefined
     let scanning = false
+    let lastValue = ''
+    // When lastValue was last in view: the same code is only reported again after it has left the camera.
+    let lastSeenAt = 0
 
     async function start() {
       if (!navigator.mediaDevices?.getUserMedia) {
-        setError('Camera access is unavailable. Attach a barcode image instead.')
+        setError(window.isSecureContext
+          ? 'Camera access is unavailable in this browser. Try Safari or attach a barcode image.'
+          : 'Camera needs a secure HTTPS connection on iPhone. Open the HTTPS scanner link, then allow camera access.')
         return
       }
       try {
@@ -56,7 +64,17 @@ export default function CameraScanner({ onDetected, onClose, eyebrow = 'CELL ENT
           scanning = true
           try {
             const results = await detector.detect(video)
-            if (active && results[0]?.rawValue) onDetectedRef.current(results[0].rawValue)
+            const value = results[0]?.rawValue
+            const now = Date.now()
+            if (active && value) {
+              const repeat = continuous && value === lastValue && now - lastSeenAt < 1500
+              lastValue = value
+              lastSeenAt = now
+              if (!repeat) {
+                navigator.vibrate?.(80)
+                onDetectedRef.current(value)
+              }
+            }
           } catch {
             // A single unreadable frame is normal; keep scanning.
           } finally {
@@ -76,5 +94,5 @@ export default function CameraScanner({ onDetected, onClose, eyebrow = 'CELL ENT
     }
   }, [])
 
-  return <div className="scanner-overlay"><section className="scanner-dialog" role="dialog" aria-modal="true" aria-labelledby="scanner-title"><div className="scanner-header"><div><p className="page-eyebrow">{eyebrow}</p><h2 id="scanner-title">Scan QR Code or Barcode</h2></div><button type="button" className="icon-button" aria-label="Close scanner" onClick={onClose}><X size={19} /></button></div><div className="scanner-view">{!error && <video ref={videoRef} muted playsInline />}{error && <p>{error}</p>}<span className="scanner-guide" /></div><p className="scanner-help">{help}</p><button type="button" className="scanner-cancel" onClick={onClose}>Cancel</button></section></div>
+  return <div className="scanner-overlay"><section className="scanner-dialog" role="dialog" aria-modal="true" aria-labelledby="scanner-title"><div className="scanner-header"><div><p className="page-eyebrow">{eyebrow}</p><h2 id="scanner-title">Scan QR Code or Barcode</h2></div><button type="button" className="icon-button" aria-label="Close scanner" onClick={onClose}><X size={19} /></button></div><div className="scanner-view">{!error && <video ref={videoRef} muted playsInline />}{error && <p>{error}</p>}<span className="scanner-guide" /></div>{status && <p className="scanner-status" role="status">{status}</p>}<p className="scanner-help">{help}</p><button type="button" className="scanner-cancel" onClick={onClose}>Cancel</button></section></div>
 }

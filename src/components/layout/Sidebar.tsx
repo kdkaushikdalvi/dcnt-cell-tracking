@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { ChevronLeft, ClipboardList, Layers, MoreHorizontal, Package, Route, X } from 'lucide-react'
+import { Battery, ChevronLeft, Cpu, Layers, MoreHorizontal, Package, Wifi, X } from 'lucide-react'
 import BrandLogo from '../BrandLogo'
 import { getSession, getUserInitials } from '../../lib/session'
 
@@ -39,17 +39,20 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapsed }:
 
       <div className="nav-label">WORKSPACE</div>
       <nav className="main-nav">
-        <NavLink to="/" end className="nav-item" onClick={onClose} title={collapsed ? 'Cells' : undefined}>
-          <span className="icon-chip icon-chip--blue"><ClipboardList size={20} /></span><span className="nav-text">Cells</span>
+        <NavLink to="/" end className="nav-item" onClick={onClose} title={collapsed ? 'Sorted Cells' : undefined}>
+          <span className="icon-chip icon-chip--blue"><Battery size={20} /></span><span className="nav-text">Sorted Cells</span>
         </NavLink>
         <NavLink to="/modules" className="nav-item" onClick={onClose} title={collapsed ? 'Modules' : undefined}>
           <span className="icon-chip icon-chip--pink"><Layers size={20} /></span><span className="nav-text">Modules</span>
         </NavLink>
-        <NavLink to="/packs" className="nav-item" onClick={onClose} title={collapsed ? 'Pack' : undefined}>
-          <span className="icon-chip icon-chip--orange"><Package size={20} /></span><span className="nav-text">Pack</span>
+        <NavLink to="/bms" className="nav-item" onClick={onClose} title={collapsed ? 'BMS' : undefined}>
+          <span className="icon-chip icon-chip--green"><Cpu size={20} /></span><span className="nav-text">BMS</span>
         </NavLink>
-        <NavLink to="/config-line" className="nav-item" onClick={onClose} title={collapsed ? 'Config Line' : undefined}>
-          <span className="icon-chip icon-chip--teal"><Route size={20} /></span><span className="nav-text">Config Line</span>
+        <NavLink to="/iot" className="nav-item" onClick={onClose} title={collapsed ? 'IOT' : undefined}>
+          <span className="icon-chip icon-chip--purple"><Wifi size={20} /></span><span className="nav-text">IOT</span>
+        </NavLink>
+        <NavLink to="/packs" className="nav-item" onClick={onClose} title={collapsed ? 'Battery Pack' : undefined}>
+          <span className="icon-chip icon-chip--orange"><Package size={20} /></span><span className="nav-text">Battery Pack</span>
         </NavLink>
       </nav>
 

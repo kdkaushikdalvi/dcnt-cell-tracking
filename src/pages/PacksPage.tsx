@@ -3,6 +3,7 @@ import { Check, ChevronDown, Package, RefreshCw, Search, Trash2, Upload } from '
 import AppLayout from '../components/layout/AppLayout'
 import Modal from '../components/Modal'
 import ImportEntriesModal from '../components/cell-entry/ImportEntriesModal'
+import CellDetails from '../components/cell-entry/CellDetails'
 import { entriesApi } from '../services/api'
 import { formatDateTime } from '../lib/format'
 import type { ProductionEntry } from '../types'
@@ -38,6 +39,7 @@ export default function PacksPage() {
   const [notice, setNotice] = useState('')
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
   const [importOpen, setImportOpen] = useState(false)
+  const [viewingCell, setViewingCell] = useState<ProductionEntry | null>(null)
   // One pack (its trash button) or every pack (Delete all).
   const [pendingRemove, setPendingRemove] = useState<PackCard[] | null>(null)
   // Which action is running: unlink keeps the cells and modules, delete removes the cells for good.
@@ -127,6 +129,7 @@ export default function PacksPage() {
   }
 
   const closeImport = useCallback(() => setImportOpen(false), [])
+  const closeCell = useCallback(() => setViewingCell(null), [])
 
   const closeRemove = useCallback(() => {
     if (removing) return
@@ -167,11 +170,11 @@ export default function PacksPage() {
   }
 
   return (
-    <AppLayout title="Pack">
+    <AppLayout title="Battery Pack">
       <section className="entry-content">
         <div className="entries-heading">
           <div className="page-heading">
-            <h1>Pack</h1>
+            <h1>Battery Pack</h1>
           </div>
           <div className="entries-heading-actions">
             <button className="entry-cancel delete-all-button" onClick={() => setPendingRemove(packs)} disabled={!packs.length} title={packs.length ? 'Delete every pack' : 'There are no packs to delete'}><Trash2 size={18} /> Delete all</button>
@@ -259,9 +262,9 @@ export default function PacksPage() {
                             </thead>
                             <tbody>
                               {pack.modules.map((module) => module.cells.map((cell, index) => (
-                                <tr key={cell.id}>
+                                <tr key={cell.id} className="entry-row" tabIndex={0} aria-label={`View details for cell ${cell.cell}`} onClick={() => setViewingCell(cell)} onKeyDown={(event) => { if (event.key === 'Enter') setViewingCell(cell) }}>
                                   {index === 0 && (
-                                    <td className="cell-strong" rowSpan={module.cells.length}>
+                                    <td className="cell-strong cell-group-label" rowSpan={module.cells.length} onClick={(event) => event.stopPropagation()}>
                                       {module.code || '—'}
                                       <div>
                                         <span className={`grade-pill ${module.ngCount ? 'grade-pill--ng' : 'grade-pill--ok'}`}>{module.ngCount ? `${module.ngCount} NG` : 'All OK'}</span>
@@ -283,6 +286,12 @@ export default function PacksPage() {
             </div>
           )}
         </div>
+
+        {viewingCell && (
+          <Modal title="Cell details" eyebrow={viewingCell.packCode ?? 'BATTERY PACK'} onClose={closeCell}>
+            <CellDetails entry={viewingCell} />
+          </Modal>
+        )}
 
         {importOpen && (
           <ImportEntriesModal existingEntries={entries} variant="packs" onImported={handleImported} onClose={closeImport} />

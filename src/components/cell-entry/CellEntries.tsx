@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Check, ChevronLeft, ChevronRight, ClipboardList, Pencil, RefreshCw, Search, Trash2, Upload } from 'lucide-react'
 import Modal from '../Modal'
 import ImportEntriesModal from './ImportEntriesModal'
+import CellDetails from './CellDetails'
 import { entriesApi, groupsApi } from '../../services/api'
 import { formatDateTime, formatReading } from '../../lib/format'
 import type { CellGroup, ProductionEntry, ProductionEntryDraft } from '../../types'
@@ -30,6 +31,7 @@ export default function CellEntries() {
   const [loadError, setLoadError] = useState('')
   const [query, setQuery] = useState('')
   const [lastAddedId, setLastAddedId] = useState<string | null>(null)
+  const [scannedCell, setScannedCell] = useState('')
   const [notice, setNotice] = useState<ReactNode>('')
   const [importOpen, setImportOpen] = useState(false)
   // Delete all: wipes every cell entry and cell group once the user confirms.
@@ -67,6 +69,12 @@ export default function CellEntries() {
   }, [])
 
   useEffect(() => { void loadEntries() }, [loadEntries])
+
+  useEffect(() => {
+    const onScanned = (event: Event) => setScannedCell((event as CustomEvent<string>).detail)
+    window.addEventListener('cell-code-scanned', onScanned)
+    return () => window.removeEventListener('cell-code-scanned', onScanned)
+  }, [])
 
   useEffect(() => {
     if (!notice) return
@@ -219,7 +227,7 @@ export default function CellEntries() {
     <section className="entry-content">
       <div className="entries-heading">
         <div className="page-heading">
-          <h1>Cells</h1>
+          <h1>Sorted Cells</h1>
         </div>
         <div className="entries-heading-actions">
           <button className="entry-cancel delete-all-button" onClick={() => setWipeOpen(true)} disabled={!entries.length && !groups.length} title={entries.length || groups.length ? 'Delete every cell entry and group' : 'There is no data to delete'}><Trash2 size={18} /> Delete all</button>
@@ -257,10 +265,10 @@ export default function CellEntries() {
             <table className="entries-table">
               <thead><tr>{COLUMNS.map((label) => <th key={label}>{label}</th>)}<th className="cell-actions">Action</th></tr></thead>
               <tbody>{pageEntries.map((entry) => (
-                <tr key={entry.id} className={`entry-row ${entry.id === lastAddedId ? 'row-new' : ''}`} onClick={() => openView(entry)} tabIndex={0} aria-label={`View details for cell ${entry.cell}`}>
+                <tr key={entry.id} className={`entry-row ${entry.id === lastAddedId ? 'row-new' : ''} ${entry.cell === scannedCell ? 'row-scanned' : ''}`} onClick={() => openView(entry)} tabIndex={0} aria-label={`View details for cell ${entry.cell}`}>
                   <td className="cell-strong">{entry.cell}</td>
-                  <td className={entry.voltage == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.voltage, 'V')}</td>
-                  <td className={entry.ir == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.ir, 'mO')}</td>
+                  <td className={(entry.voltage ?? entry.traceability?.ocv) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.voltage ?? entry.traceability?.ocv, 'V')}</td>
+                  <td className={(entry.ir ?? entry.traceability?.ir) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.ir ?? entry.traceability?.ir, 'mO')}</td>
                   <td>{formatDateTime(entry.dateTime)}</td>
                   <td className="cell-actions"><div className="row-actions">
                     <button className="icon-button row-action row-action--edit" aria-label={`Edit entry ${entry.cell}`} title="Edit" onClick={(event) => { event.stopPropagation(); openEdit(entry) }}><Pencil size={16} /></button>
@@ -343,7 +351,7 @@ export default function CellEntries() {
       )}
 
       {viewingEntry && (
-        <Modal title={editingEntry ? 'Edit cell entry' : 'Cell entry details'} eyebrow="CELL ENTRY" onClose={closeDetails}>
+        <Modal title={editingEntry ? 'Edit cell entry' : 'Cell entry details'} eyebrow="SORTED CELLS" onClose={closeDetails}>
           {editingEntry && editDraft ? (
             <form className="entry-edit-form" onSubmit={(event) => void saveEdit(event)}>
               <label className="entry-field"><span>Cell</span><input required value={editDraft.cell} onChange={(event) => setEditDraft({ ...editDraft, cell: event.target.value })} /></label>
@@ -360,50 +368,7 @@ export default function CellEntries() {
             </form>
           ) : (
             <>
-              <dl className="entry-details">
-                <div><dt>Cell</dt><dd>{viewingEntry.cell}</dd></div>
-                <div><dt>Chemistry</dt><dd>{viewingEntry.chemistry}</dd></div>
-                <div><dt>Cell Type</dt><dd>{viewingEntry.cellType}</dd></div>
-                <div><dt>Make</dt><dd>{viewingEntry.make}</dd></div>
-                <div><dt>Testing Person / Employee Code</dt><dd>{viewingEntry.testingPersonEmployeeCode}</dd></div>
-                <div><dt>Helper</dt><dd>{viewingEntry.helper || '—'}</dd></div>
-                {viewingEntry.moduleCode && <div><dt>Module</dt><dd><Link to="/modules">{viewingEntry.moduleCode}</Link></dd></div>}
-                {viewingEntry.packCode && <div><dt>Pack</dt><dd><Link to="/packs">{viewingEntry.packCode}</Link></dd></div>}
-                <div><dt>Voltage</dt><dd>{formatReading(viewingEntry.voltage, 'V')}</dd></div>
-                <div><dt>IR</dt><dd>{formatReading(viewingEntry.ir, 'mΩ')}</dd></div>
-                <div><dt>Date and Time</dt><dd>{formatDateTime(viewingEntry.dateTime)}</dd></div>
-              </dl>
-              {viewingEntry.testResult && (
-                <>
-                  <h3 className="entry-details-heading">Charge/discharge test</h3>
-                  <dl className="entry-details">
-                    <div><dt>Capacity</dt><dd>{formatReading(viewingEntry.testResult.capacityAh, 'Ah')}</dd></div>
-                    <div><dt>Energy</dt><dd>{formatReading(viewingEntry.testResult.energyWh, 'Wh')}</dd></div>
-                    <div><dt>End voltage</dt><dd>{formatReading(viewingEntry.testResult.endVoltage, 'V')}</dd></div>
-                    <div><dt>Cabinet / Channel</dt><dd>{viewingEntry.testResult.cabinet || '—'} / {viewingEntry.testResult.channel || '—'}</dd></div>
-                    <div><dt>Test started</dt><dd>{viewingEntry.testResult.startedAt ? formatDateTime(viewingEntry.testResult.startedAt) : '—'}</dd></div>
-                    <div><dt>Test ended</dt><dd>{viewingEntry.testResult.endedAt ? formatDateTime(viewingEntry.testResult.endedAt) : '—'}</dd></div>
-                    <div><dt>Step</dt><dd>{viewingEntry.testResult.step}</dd></div>
-                    <div><dt>Source file</dt><dd>{viewingEntry.testResult.sourceFile}</dd></div>
-                  </dl>
-                </>
-              )}
-              {viewingEntry.traceability && (
-                <>
-                  <h3 className="entry-details-heading">Line traceability</h3>
-                  <dl className="entry-details">
-                    <div><dt>Grade</dt><dd>{viewingEntry.traceability.grade || '—'}</dd></div>
-                    <div><dt>NG reasons</dt><dd>{viewingEntry.traceability.ngReasons || '—'}</dd></div>
-                    <div><dt>Thickness</dt><dd>{formatReading(viewingEntry.traceability.thickness, 'mm')} ({viewingEntry.traceability.thicknessResult || '—'})</dd></div>
-                    <div><dt>Testing pressure</dt><dd>{formatReading(viewingEntry.traceability.testingPressure, '')}</dd></div>
-                    <div><dt>Laser terminal</dt><dd>{viewingEntry.traceability.laserResult || '—'}</dd></div>
-                    <div><dt>OCV / IR</dt><dd>{formatReading(viewingEntry.traceability.ocv, 'V')} / {formatReading(viewingEntry.traceability.ir, 'mΩ')} ({viewingEntry.traceability.ocvIrResult || '—'})</dd></div>
-                    <div><dt>OCV-IR tested</dt><dd>{viewingEntry.traceability.ocvIrAt ? formatDateTime(viewingEntry.traceability.ocvIrAt) : '—'}</dd></div>
-                    <div><dt>Graded on conveyor</dt><dd>{viewingEntry.traceability.gradeAt ? formatDateTime(viewingEntry.traceability.gradeAt) : '—'}</dd></div>
-                    <div><dt>Source file</dt><dd>{viewingEntry.traceability.sourceFile}</dd></div>
-                  </dl>
-                </>
-              )}
+              <CellDetails entry={viewingEntry} />
               <div className="entry-form-actions entry-detail-actions"><button className="entry-submit" type="button" onClick={() => startEditing(viewingEntry)}>Edit</button></div>
             </>
           )}

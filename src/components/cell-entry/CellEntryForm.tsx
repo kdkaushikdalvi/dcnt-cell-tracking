@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Camera, ImagePlus } from 'lucide-react'
 import { entriesApi } from '../../services/api'
 import { getSession } from '../../lib/session'
@@ -29,6 +29,26 @@ export default function CellEntryForm({ onSaved, onCancel, initialCell = '' }: C
   const [saving, setSaving] = useState(false)
   const [cameraOpen, setCameraOpen] = useState(false)
 
+  useEffect(() => {
+    let active = true
+    let cursor = Date.now()
+    const poll = async () => {
+      try {
+        const scansUrl = import.meta.env.DEV
+          ? `/api/scans?createdAt_gte=${cursor + 1}`
+          : `/api/scans?after=${cursor}`
+        const response = await fetch(scansUrl)
+        if (!response.ok) return
+        const scans = await response.json() as Array<{ value: string, createdAt: number }>
+        if (!active || scans.length === 0) return
+        cursor = Math.max(cursor, ...scans.map((scan) => scan.createdAt))
+        acceptScannedValue(scans[scans.length - 1].value)
+      } catch { /* The phone inbox is optional when running an older server. */ }
+    }
+    const timer = window.setInterval(() => { void poll() }, 800)
+    return () => { active = false; window.clearInterval(timer) }
+  }, [])
+
   function setField<K extends keyof ProductionEntryDraft>(key: K, value: ProductionEntryDraft[K]) {
     setForm((current) => ({ ...current, [key]: value }))
   }
@@ -54,6 +74,7 @@ export default function CellEntryForm({ onSaved, onCancel, initialCell = '' }: C
 
   function acceptScannedValue(value: string) {
     setField('cell', value)
+    window.dispatchEvent(new CustomEvent('cell-code-scanned', { detail: value }))
     setScanStatus('Cell filled from code.')
     setCameraOpen(false)
   }

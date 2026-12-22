@@ -108,7 +108,7 @@ export default function CellGroupsPage() {
     try {
       await groupsApi.remove(pendingUngroup.id)
       setGroups((current) => current.filter((group) => group.id !== pendingUngroup.id))
-      setNotice(`Group “${pendingUngroup.name}” removed; its cells are back in Cell Entry`)
+      setNotice(`Group “${pendingUngroup.name}” removed; its cells are back in Sorted Cells`)
       setPendingUngroup(null)
     } catch {
       setUngroupError('Could not remove the group. Please try again.')
@@ -149,7 +149,7 @@ export default function CellGroupsPage() {
             <div className="entries-state">
               <div className="empty-state-icon icon-chip icon-chip--orange"><Boxes size={24} /></div>
               <strong>No groups yet</strong>
-              <span>On <Link to="/">Cell Entry</Link>, click “Make group”, select cells and create a group.</span>
+              <span>On <Link to="/">Sorted Cells</Link>, click “Make group”, select cells and create a group.</span>
             </div>
           ) : groupCards.length === 0 ? (
             <div className="entries-state">No groups match “{query}”.</div>
@@ -258,7 +258,7 @@ export default function CellGroupsPage() {
             <div className="delete-dialog">
               <p>
                 Group <strong>{pendingUngroup.name}</strong> will be removed. Its {pendingUngroup.entryIds.length}{' '}
-                {pendingUngroup.entryIds.length === 1 ? 'cell goes' : 'cells go'} back to the Cell Entry list — no cell data is deleted.
+                {pendingUngroup.entryIds.length === 1 ? 'cell goes' : 'cells go'} back to the Sorted Cells list — no cell data is deleted.
               </p>
               {ungroupError && <p className="entry-status entry-error" role="alert">{ungroupError}</p>}
               <div className="entry-form-actions">

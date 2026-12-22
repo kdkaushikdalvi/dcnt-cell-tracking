@@ -69,6 +69,17 @@
   pointer-events: none;
 }
 
+.scanner-status {
+  margin: 13px 0 0;
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: #e7f6ec;
+  color: #1d6b3a;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .scanner-help {
   margin: 13px 0;
   color: #737e8d;

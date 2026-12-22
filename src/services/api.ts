@@ -1,7 +1,7 @@
 import type { CellGroup, LocalUser, LocalUserDraft, ProductionEntry, ProductionEntryDraft, RouteLine, RouteLineDraft, TestResult, TraceabilityResult } from '../types'
 
-// Dev: the separate json-server. Production build: the same server, under /api (see server.js).
-const API_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '/api')
+// Always /api: in dev Vite proxies it to json-server (vite.config.ts); in production server.js serves it.
+const API_URL = import.meta.env.VITE_API_URL ?? '/api'
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {

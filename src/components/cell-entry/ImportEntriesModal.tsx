@@ -488,7 +488,7 @@ export default function ImportEntriesModal({ existingEntries, variant = 'cells',
   return (
     <Modal
       title={variant === 'packs' ? 'Import pack report' : variant === 'modules' ? 'Import module report' : 'Import cell entries'}
-      eyebrow={variant === 'packs' ? 'PACK' : variant === 'modules' ? 'MODULES' : 'CELL ENTRY'}
+      eyebrow={variant === 'packs' ? 'BATTERY PACK' : variant === 'modules' ? 'MODULES' : 'SORTED CELLS'}
       onClose={close}
     >
       <div className="import-dialog">

@@ -194,6 +194,103 @@
   overflow-x: auto;
 }
 
+.scanner-session {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin: 28px 16px 16px;
+  padding: 20px 14px 14px;
+  border: 1px solid #22a447;
+  border-radius: 10px;
+  background: #f2fbf4;
+  color: #176332;
+
+  a { color: #1769d2; font-weight: 600; }
+}
+
+.scanner-create-module {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-height: 27px;
+  padding: 4px 10px;
+  gap: 4px;
+  border-radius: 999px;
+  background: #14532d;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 0 0 5px #f2fbf4;
+
+  svg { width: 14px; height: 14px; }
+
+  &:hover:not(:disabled) { background: #0f3f22; }
+  &:disabled { background: #52715d; color: #fff; }
+}
+
+.scanner-cell-row {
+  padding: 8px 10px;
+  border: 1px solid #22a447;
+  border-radius: 6px;
+  background: #e7f8eb;
+  font-family: var(--font-mono);
+
+  // Scanned code with no cell entry yet: neutral row with an add button on the right.
+  &.unknown {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-color: #e3b34c;
+    background: #fff8e6;
+    color: #6b4a00;
+
+    span { display: grid; gap: 2px; overflow-wrap: anywhere; }
+    small { font-family: var(--font-sans); font-size: 12px; color: #8a6a1f; }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      height: 32px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 6px;
+      background: #102a4c;
+      color: #fff;
+      font: 600 13px/1 var(--font-sans);
+      cursor: pointer;
+    }
+  }
+}
+
+.scanner-module-code {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #176332;
+  font-size: var(--fs-sm);
+
+  > span { font-weight: 700; }
+  input { min-width: 180px; padding: 7px 10px; border: 1px solid #b8d9c0; border-radius: 6px; background: #fff; color: $text-strong; }
+}
+
+.group-title h2 .row-action {
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.scanner-edit-help {
+  margin: 0;
+  color: $text-muted;
+  font-size: var(--fs-sm);
+}
+
 .entries-table {
   width: 100%;
   border-collapse: collapse;
@@ -239,6 +336,20 @@
   .entry-row {
     cursor: pointer;
 
+    &.row-scanned td {
+      background: #effaf2;
+      border-top: 1px solid #22a447;
+      border-bottom: 1px solid #22a447;
+    }
+
+    &.row-scanned td:first-child {
+      border-left: 2px solid #22a447;
+    }
+
+    &.row-scanned td:last-child {
+      border-right: 2px solid #22a447;
+    }
+
     &:hover {
       cursor: pointer;
     }
@@ -251,6 +362,11 @@
     .cell-strong {
       color: var(--brand-navy);
       font-weight: 600;
+    }
+
+    // A module label spanning several cell rows (Packs page) is not itself clickable.
+    .cell-group-label {
+      cursor: default;
     }
   }
 
@@ -866,4 +982,12 @@
     background: #fff5f5;
     border-color: #ef9a96;
   }
+}
+
+// Matched scans on the Modules page: the Cell Entry table, inside the green scanner panel.
+.scanner-table {
+  border: 1px solid #cfe9d6;
+  border-radius: 8px;
+  background: #fff;
+  color: #33404f;
 }

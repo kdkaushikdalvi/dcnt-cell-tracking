@@ -25,6 +25,15 @@ npm run build
 
 The API URL can be changed with `VITE_API_URL` (defaults to `http://localhost:3001`).
 
+## Use an iPhone as a wireless barcode scanner
+
+1. Build and start the combined app server on the PC: `npm run build`, then `npm start`.
+2. On the PC, open the app at `http://localhost:3000`, sign in, and open **New Cell Entry**. Keep that form open; it listens for scans.
+3. On the iPhone, join the same Wi-Fi network and open `https://<your-secure-app-address>/wireless-scanner`.
+4. Tap **Start scanning** and allow camera access. A scanned value fills the Cell field in the open PC form.
+
+The PC's current Wi-Fi address shown in the supplied screenshot is `192.168.0.212`. For a local network URL, the path would be `http://192.168.0.212:3000/wireless-scanner`, but iPhone Safari requires a secure HTTPS page to grant camera access. Use an HTTPS address that points to this app (for example, a trusted local HTTPS setup or an HTTPS tunnel). Both devices must be able to reach the same running app server. The scan inbox is held in memory and is cleared when the server restarts.
+
 ## Deploy (Render)
 
 `npm start` runs `server.js`, which serves the built app and the JSON API (under `/api`) on one port. `render.yaml` describes a free Render web service for it: in Render, choose **New → Blueprint**, pick this GitHub repository, and apply. Each push to `main` redeploys.

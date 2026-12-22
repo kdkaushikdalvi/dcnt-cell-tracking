@@ -11,6 +11,7 @@ const port = Number(process.env.PORT ?? 3000)
 
 // Every collection the app reads or writes; json-server returns 404 for missing ones.
 const COLLECTIONS = ['users', 'formEntries', 'cellGroups', 'routeLines']
+const scans = []
 
 fs.mkdirSync(path.dirname(dbFile), { recursive: true })
 const db = fs.existsSync(dbFile) ? JSON.parse(fs.readFileSync(dbFile, 'utf8')) : {}
@@ -19,6 +20,20 @@ fs.writeFileSync(dbFile, JSON.stringify(db, null, 2))
 
 const server = jsonServer.create()
 server.use(jsonServer.defaults({ static: dist }))
+// Short lived inbox lets a phone scanner deliver codes to the desktop browser.
+server.use(jsonServer.bodyParser)
+server.post('/api/scans', (req, res) => {
+  const value = typeof req.body?.value === 'string' ? req.body.value.trim() : ''
+  if (!value || value.length > 500) return res.status(400).json({ error: 'Invalid scan value' })
+  const scan = { id: crypto.randomUUID(), value, createdAt: Date.now() }
+  scans.push(scan)
+  if (scans.length > 100) scans.shift()
+  res.status(201).json(scan)
+})
+server.get('/api/scans', (req, res) => {
+  const after = Number(req.query.after) || 0
+  res.json(scans.filter((scan) => scan.createdAt > after))
+})
 server.use('/api', jsonServer.router(dbFile))
 // Client-side routes (/login, /cell-groups, …) all load the app.
 server.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html')))

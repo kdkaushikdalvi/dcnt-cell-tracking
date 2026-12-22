@@ -1,10 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Check, ChevronDown, Layers, RefreshCw, Search, Trash2, Upload } from 'lucide-react'
+﻿import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Check, ChevronDown, Layers, Pencil, Plus, RefreshCw, ScanLine, Search, Trash2, X } from 'lucide-react'
 import AppLayout from '../components/layout/AppLayout'
 import Modal from '../components/Modal'
-import ImportEntriesModal from '../components/cell-entry/ImportEntriesModal'
+import CellDetails from '../components/cell-entry/CellDetails'
+import CellEntryForm from '../components/cell-entry/CellEntryForm'
+import CameraScanner from '../components/cell-entry/CameraScanner'
 import { entriesApi } from '../services/api'
-import { formatDateTime } from '../lib/format'
+import { formatDateTime, formatReading } from '../lib/format'
 import type { ProductionEntry } from '../types'
 
 interface ModuleCard {
@@ -25,11 +28,24 @@ export default function ModulesPage() {
   const [query, setQuery] = useState('')
   const [notice, setNotice] = useState('')
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
-  const [importOpen, setImportOpen] = useState(false)
+  const [scanEnabled, setScanEnabled] = useState(false)
+  const [scannedCells, setScannedCells] = useState<string[]>([])
+  const [moduleCode, setModuleCode] = useState('')
+  const [awaitingModuleCode, setAwaitingModuleCode] = useState(false)
+  // A scanned code that has no cell entry yet, being added through the form.
+  const [addingCell, setAddingCell] = useState<string | null>(null)
+  const [creatingModule, setCreatingModule] = useState(false)
+  const [scanCursor, setScanCursor] = useState(0)
+  const [viewingCell, setViewingCell] = useState<ProductionEntry | null>(null)
+  const [editingModule, setEditingModule] = useState<ModuleCard | null>(null)
+  const [moduleCodeDraft, setModuleCodeDraft] = useState('')
+  const [savingModuleCode, setSavingModuleCode] = useState(false)
+  const [moduleCodeError, setModuleCodeError] = useState('')
+  const [editCodeScannerOpen, setEditCodeScannerOpen] = useState(false)
   // One module (its trash button) or every module (Delete all).
   const [pendingRemove, setPendingRemove] = useState<ModuleCard[] | null>(null)
-  // Which action is running: unlink keeps the cells, delete removes them for good.
-  const [removing, setRemoving] = useState<'unlink' | 'delete' | null>(null)
+  // True while a module delete runs. Deleting a module only unlinks its cells; the cells are kept.
+  const [removing, setRemoving] = useState(false)
   const [removeError, setRemoveError] = useState('')
 
   const load = useCallback(async () => {
@@ -45,6 +61,28 @@ export default function ModulesPage() {
   }, [])
 
   useEffect(() => { void load() }, [load])
+
+  useEffect(() => {
+    if (!scanEnabled) return
+    const timer = window.setInterval(async () => {
+      try {
+        const url = import.meta.env.DEV ? `/api/scans?createdAt_gte=${scanCursor + 1}` : `/api/scans?after=${scanCursor}`
+        const response = await fetch(url)
+        if (!response.ok) return
+        const scans = await response.json() as Array<{ value: string, createdAt: number }>
+        if (!scans.length) return
+        setScanCursor(Math.max(...scans.map((scan) => scan.createdAt)))
+        const values = scans.map((scan) => scan.value.trim()).filter(Boolean)
+        if (awaitingModuleCode && values.length) {
+          setModuleCode(values[0])
+          setAwaitingModuleCode(false)
+          values.shift()
+        }
+        if (values.length) setScannedCells((current) => [...new Set([...current, ...values])])
+      } catch { setNotice('Could not read scanner. Check that the server is running.') }
+    }, 500)
+    return () => window.clearInterval(timer)
+  }, [scanEnabled, scanCursor, awaitingModuleCode])
 
   useEffect(() => {
     if (!notice) return
@@ -84,20 +122,52 @@ export default function ModulesPage() {
     })
   }
 
-  function handleImported(created: ProductionEntry[], updated: ProductionEntry[], failedCells: string[]) {
-    const byId = new Map(updated.map((entry) => [entry.id, entry]))
-    setEntries((current) => [...[...created].reverse(), ...current.map((entry) => byId.get(entry.id) ?? entry)])
-    const parts = [
-      created.length && `${created.length} ${created.length === 1 ? 'cell' : 'cells'} added`,
-      updated.length && `${updated.length} updated`,
-      failedCells.length && `${failedCells.length} could not be saved: import the file again`,
-    ].filter(Boolean)
-    setNotice(parts.join(' · ') || 'Nothing imported')
-    setQuery('')
-    setImportOpen(false)
+  async function createModuleFromScans() {
+    const cells = entries.filter((entry) => scannedCells.includes(entry.cell) && !entry.moduleCode)
+    if (!cells.length) { setNotice('Scanned cells are not available for a new module.'); return }
+    setCreatingModule(true)
+    const code = moduleCode.trim() || 'MOD-' + Date.now()
+    try {
+      const changed: ProductionEntry[] = []
+      for (const cell of cells) changed.push(await entriesApi.update(cell.id, { cell: cell.cell, chemistry: cell.chemistry, cellType: cell.cellType, make: cell.make, testingPersonEmployeeCode: cell.testingPersonEmployeeCode, helper: cell.helper, moduleCode: code }))
+      setEntries((current) => current.map((entry) => changed.find((item) => item.id === entry.id) ?? entry))
+      setScannedCells([])
+      setModuleCode('')
+      setScanEnabled(false)
+      setNotice('Module ' + code + ' created with ' + changed.length + ' cells')
+    } catch { setNotice('Could not create the module. Please try again.') }
+    finally { setCreatingModule(false) }
   }
 
-  const closeImport = useCallback(() => setImportOpen(false), [])
+  async function saveModuleCode() {
+    if (!editingModule) return
+    const nextCode = moduleCodeDraft.trim()
+    if (!nextCode) { setModuleCodeError('Enter a module code.'); return }
+    if (modules.some((module) => module.code.toLowerCase() === nextCode.toLowerCase() && module.code !== editingModule.code)) {
+      setModuleCodeError('That module code is already in use.')
+      return
+    }
+    setSavingModuleCode(true)
+    setModuleCodeError('')
+    try {
+      const changed: ProductionEntry[] = []
+      for (const cell of editingModule.cells) {
+        changed.push(await entriesApi.update(cell.id, { cell: cell.cell, chemistry: cell.chemistry, cellType: cell.cellType, make: cell.make, testingPersonEmployeeCode: cell.testingPersonEmployeeCode, helper: cell.helper, moduleCode: nextCode }))
+      }
+      setEntries((current) => current.map((entry) => changed.find((item) => item.id === entry.id) ?? entry))
+      setEditingModule(null)
+      setNotice(`Module code changed to ${nextCode}`)
+    } catch { setModuleCodeError('Could not update the module code. Please retry.') }
+    finally { setSavingModuleCode(false) }
+  }
+
+  // Scanned codes that already exist as a cell entry, and those that don't yet.
+  const entryByCell = useMemo(() => new Map(entries.map((entry) => [entry.cell.trim(), entry])), [entries])
+  const matchedScans = scannedCells.flatMap((cell) => entryByCell.get(cell) ?? [])
+  const unmatchedScans = scannedCells.filter((cell) => !entryByCell.has(cell))
+
+  const closeCell = useCallback(() => setViewingCell(null), [])
+  const closeAddCell = useCallback(() => setAddingCell(null), [])
 
   const closeRemove = useCallback(() => {
     if (removing) return
@@ -105,35 +175,26 @@ export default function ModulesPage() {
     setRemoveError('')
   }, [removing])
 
-  async function confirmRemove(action: 'unlink' | 'delete') {
+  async function confirmRemove() {
     if (!pendingRemove) return
-    setRemoving(action)
+    setRemoving(true)
     setRemoveError('')
-    // Skip cells already gone, so retrying after a partial failure does not trip over them.
-    const remaining = new Set(entries.map((entry) => entry.id))
-    const cells = pendingRemove.flatMap((module) => module.cells).filter((cell) => remaining.has(cell.id))
+    // Skip cells already unlinked, so retrying after a partial failure only touches what is left.
+    const stillLinked = new Set(entries.filter((entry) => entry.moduleCode).map((entry) => entry.id))
+    const cells = pendingRemove.flatMap((module) => module.cells).filter((cell) => stillLinked.has(cell.id))
     const what = pendingRemove.length === 1 ? `Module ${pendingRemove[0].code}` : `All ${pendingRemove.length} modules`
     try {
-      // One request per cell (json-server has no bulk update/delete); sequential keeps db.json writes orderly.
+      // One request per cell (json-server has no bulk update); sequential keeps db.json writes orderly.
       for (const cell of cells) {
-        if (action === 'delete') {
-          await entriesApi.remove(cell.id)
-          setEntries((current) => current.filter((entry) => entry.id !== cell.id))
-        } else {
-          const updated = await entriesApi.clearModule(cell.id)
-          setEntries((current) => current.map((entry) => (entry.id === updated.id ? updated : entry)))
-        }
+        const updated = await entriesApi.clearModule(cell.id)
+        setEntries((current) => current.map((entry) => (entry.id === updated.id ? updated : entry)))
       }
-      setNotice(action === 'delete'
-        ? `${what} and ${cells.length} ${cells.length === 1 ? 'cell' : 'cells'} deleted`
-        : `${what} removed; the cells stay in Cell Entry`)
+      setNotice(`${what} deleted; the cells stay in Sorted Cells`)
       setPendingRemove(null)
     } catch {
-      setRemoveError(action === 'delete'
-        ? 'Could not delete everything. Some cells may remain; please try again.'
-        : 'Could not remove everything. Some cells may still be linked; please try again.')
+      setRemoveError('Could not delete everything. Some cells may still be linked; please try again.')
     } finally {
-      setRemoving(null)
+      setRemoving(false)
     }
   }
 
@@ -146,37 +207,61 @@ export default function ModulesPage() {
           </div>
           <div className="entries-heading-actions">
             <button className="entry-cancel delete-all-button" onClick={() => setPendingRemove(modules)} disabled={!modules.length} title={modules.length ? 'Delete every module' : 'There are no modules to delete'}><Trash2 size={18} /> Delete all</button>
-            <button className="entry-submit add-entry-button" onClick={() => setImportOpen(true)}><Upload size={18} /> Import data</button>
+            <button className="entry-cancel" onClick={() => { setScanCursor(Date.now()); setScannedCells([]); setModuleCode(''); setAwaitingModuleCode(false); setScanEnabled((enabled) => !enabled) }}><ScanLine size={18} /> {scanEnabled ? 'Disable scanning' : 'Enable scanning'}</button>
           </div>
         </div>
 
         <div className="entries-card groups-card">
           <div className="entries-toolbar">
             <div className="entries-count">
-              <strong>{modules.length}</strong> {modules.length === 1 ? 'module' : 'modules'} · {totalCells} {totalCells === 1 ? 'cell' : 'cells'}
+              <strong>{modules.length}</strong> {modules.length === 1 ? 'module' : 'modules'} Â· {totalCells} {totalCells === 1 ? 'cell' : 'cells'}
             </div>
             {notice && <span className="entry-status" role="status"><Check size={15} className="icon icon--green" /> {notice}</span>}
             <div className="entries-tools">
               <label className="entries-search">
                 <Search size={16} className="icon icon--blue" />
-                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search modules or cells…" aria-label="Search modules" />
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search modules or cellsâ€¦" aria-label="Search modules" />
               </label>
               <button className="icon-button" aria-label="Refresh modules" onClick={() => void load()}><RefreshCw size={17} className="icon icon--teal" /></button>
             </div>
           </div>
 
+          {scanEnabled && <div className="scanner-session">
+            <button className="entry-submit scanner-create-module" onClick={() => void createModuleFromScans()} disabled={!scannedCells.length || creatingModule}><Plus size={18} /> {creatingModule ? 'Creating...' : 'Create Module'}</button>
+            <strong>Scanner enabled</strong><span>Open the iPhone scanner and scan cells one by one. Scanned cells turn green here. {scannedCells.length} scanned.</span><Link to="/wireless-scanner" target="_blank" rel="noreferrer">Open phone scanner</Link>
+            <label className="scanner-module-code"><span>Module code</span><input value={moduleCode} onChange={(event) => setModuleCode(event.target.value)} placeholder="Scan or enter module code" /><button type="button" className="entry-cancel" onClick={() => setAwaitingModuleCode(true)} disabled={awaitingModuleCode}><ScanLine size={15} /> {awaitingModuleCode ? 'Scan module code now…' : 'Scan module code'}</button></label>
+            {matchedScans.length > 0 && (
+              <div className="entries-table-wrap scanner-table">
+                <table className="entries-table">
+                  <thead><tr><th>Cell code</th><th>Voltage</th><th>IR</th><th>Date</th><th className="cell-actions">Action</th></tr></thead>
+                  <tbody>{matchedScans.map((entry) => (
+                    <tr key={entry.id} className="entry-row" tabIndex={0} aria-label={`View details for cell ${entry.cell}`} onClick={() => setViewingCell(entry)} onKeyDown={(event) => { if (event.key === 'Enter') setViewingCell(entry) }}>
+                      <td className="cell-strong">{entry.cell}</td>
+                      <td className={(entry.voltage ?? entry.traceability?.ocv) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.voltage ?? entry.traceability?.ocv, 'V')}</td>
+                      <td className={(entry.ir ?? entry.traceability?.ir) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.ir ?? entry.traceability?.ir, 'mO')}</td>
+                      <td>{formatDateTime(entry.dateTime)}</td>
+                      <td className="cell-actions"><div className="row-actions">
+                        <button className="icon-button row-action row-action--delete" aria-label={`Remove ${entry.cell} from the scan list`} title="Remove from scan list" onClick={(event) => { event.stopPropagation(); setScannedCells((current) => current.filter((cell) => cell !== entry.cell.trim())) }}><X size={16} /></button>
+                      </div></td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            )}
+            {unmatchedScans.map((cell) => <div className="scanner-cell-row unknown" key={cell}><span>{cell}<small>Not in cell entries</small></span><button type="button" onClick={() => setAddingCell(cell)}><Plus size={15} /> Add new cell entry</button></div>)}
+          </div>}
           {loading ? (
-            <div className="entries-state"><span className="loader" /> Loading modules…</div>
+            <div className="entries-state"><span className="loader" /> Loading modulesâ€¦</div>
           ) : loadError ? (
             <div className="entries-state entry-error">{loadError}</div>
           ) : modules.length === 0 ? (
             <div className="entries-state">
               <div className="empty-state-icon icon-chip icon-chip--pink"><Layers size={24} /></div>
               <strong>No modules yet</strong>
-              <span>Click “Import module report” and choose the line’s module traceability report (.xls).</span>
+              <span>Enable scanning, scan cells with your iPhone, then choose Create Module.</span>
             </div>
           ) : visibleModules.length === 0 ? (
-            <div className="entries-state">No modules match “{query}”.</div>
+            <div className="entries-state">No modules match â€œ{query}â€.</div>
           ) : (
             <div className="group-list">
               {visibleModules.map((module) => {
@@ -198,7 +283,7 @@ export default function ModulesPage() {
                       <span className="icon-chip icon-chip--pink"><Layers size={17} /></span>
 
                       <div className="group-title">
-                        <h2>{module.code}</h2>
+                        <h2>{module.code} <button type="button" className="icon-button row-action row-action--edit" aria-label={`Edit module code ${module.code}`} title="Edit module code" onClick={() => { setEditingModule(module); setModuleCodeDraft(module.code); setModuleCodeError('') }}><Pencil size={15} /></button></h2>
                         <p>
                           <span className={`grade-pill ${module.ngCount ? 'grade-pill--ng' : 'grade-pill--ok'}`}>{module.ngCount ? `${module.ngCount} NG` : 'All OK'}</span>
                           {module.lastGradedAt && ` Last graded ${formatDateTime(module.lastGradedAt)}`}
@@ -223,14 +308,20 @@ export default function ModulesPage() {
                             <thead>
                               <tr>
                                 <th>#</th>
-                                <th>Cell</th>
+                                <th>Cell code</th>
+                                <th>Voltage</th>
+                                <th>IR</th>
+                                <th>Date</th>
                               </tr>
                             </thead>
                             <tbody>
                               {module.cells.map((cell, index) => (
-                                <tr key={cell.id}>
+                                <tr key={cell.id} className="entry-row" tabIndex={0} aria-label={`View details for cell ${cell.cell}`} onClick={() => setViewingCell(cell)} onKeyDown={(event) => { if (event.key === 'Enter') setViewingCell(cell) }}>
                                   <td className="cell-num">{index + 1}</td>
                                   <td className="cell-strong">{cell.cell}</td>
+                                  <td className={(cell.voltage ?? cell.traceability?.ocv) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(cell.voltage ?? cell.traceability?.ocv, 'V')}</td>
+                                  <td className={(cell.ir ?? cell.traceability?.ir) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(cell.ir ?? cell.traceability?.ir, 'mO')}</td>
+                                  <td>{formatDateTime(cell.dateTime)}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -245,8 +336,35 @@ export default function ModulesPage() {
           )}
         </div>
 
-        {importOpen && (
-          <ImportEntriesModal existingEntries={entries} variant="modules" onImported={handleImported} onClose={closeImport} />
+        {addingCell !== null && (
+          <Modal title="Add cell entry" eyebrow="SCANNED CELL" onClose={closeAddCell}>
+            <CellEntryForm
+              initialCell={addingCell}
+              onCancel={closeAddCell}
+              onSaved={(entry) => {
+                setEntries((current) => [entry, ...current])
+                setAddingCell(null)
+                setNotice('Cell ' + entry.cell + ' added')
+              }}
+            />
+          </Modal>
+        )}
+        {viewingCell && (
+          <Modal title="Cell details" eyebrow={viewingCell.moduleCode ?? 'MODULE'} onClose={closeCell}>
+            <CellDetails entry={viewingCell} />
+          </Modal>
+        )}
+
+        {editingModule && (
+          <Modal title="Edit module code" eyebrow="MODULE" onClose={() => { if (!savingModuleCode) setEditingModule(null) }}>
+            <form className="entry-edit-form" onSubmit={(event) => { event.preventDefault(); void saveModuleCode() }}>
+              <label className="entry-field"><span>Module code</span><input autoFocus required value={moduleCodeDraft} onChange={(event) => setModuleCodeDraft(event.target.value)} /></label>
+              <p className="scanner-edit-help">This changes the module code for all {editingModule.cells.length} cells in this module.</p>
+              {moduleCodeError && <p className="entry-status entry-error" role="alert">{moduleCodeError}</p>}
+              <div className="entry-form-actions"><button className="entry-cancel" type="button" onClick={() => setEditingModule(null)} disabled={savingModuleCode}>Cancel</button><button className="entry-cancel" type="button" onClick={() => setEditCodeScannerOpen(true)} disabled={savingModuleCode}><ScanLine size={16} /> Scan code</button><button className="entry-submit" type="submit" disabled={savingModuleCode}>{savingModuleCode ? 'Saving…' : 'Save code'}</button></div>
+            </form>
+            {editCodeScannerOpen && <CameraScanner eyebrow="MODULE CODE" help="Scan the replacement module code." onDetected={(value) => { setModuleCodeDraft(value); setEditCodeScannerOpen(false) }} onClose={() => setEditCodeScannerOpen(false)} />}
+          </Modal>
         )}
 
         {pendingRemove && (
@@ -257,21 +375,15 @@ export default function ModulesPage() {
                   const cellCount = pendingRemove.reduce((sum, module) => sum + module.cells.length, 0)
                   const cellText = <strong>{cellCount} {cellCount === 1 ? 'cell' : 'cells'}</strong>
                   return pendingRemove.length === 1
-                    ? <><strong>Delete module</strong> permanently removes module <strong>{pendingRemove[0].code}</strong> and its {cellText}, with all their results. This cannot be undone.</>
-                    : <><strong>Delete all</strong> permanently removes <strong>all {pendingRemove.length} modules</strong> and their {cellText}, with all their results. Cells not in a module are kept. This cannot be undone.</>
+                    ? <>This deletes module <strong>{pendingRemove[0].code}</strong>. Its {cellText} are kept in Sorted Cells with all their results.</>
+                    : <>This deletes <strong>all {pendingRemove.length} modules</strong>. Their {cellText} are kept in Sorted Cells with all their results.</>
                 })()}
-              </p>
-              <p>
-                To keep the cells in Cell Entry and only drop the {pendingRemove.length === 1 ? 'module' : 'modules'}, choose <strong>Keep cells</strong>.
               </p>
               {removeError && <p className="entry-status entry-error" role="alert">{removeError}</p>}
               <div className="entry-form-actions">
-                <button className="entry-cancel" type="button" onClick={closeRemove} disabled={removing != null}>Cancel</button>
-                <button className="entry-cancel" type="button" onClick={() => void confirmRemove('unlink')} disabled={removing != null}>
-                  {removing === 'unlink' ? 'Removing…' : 'Keep cells'}
-                </button>
-                <button className="entry-submit danger-button" type="button" onClick={() => void confirmRemove('delete')} disabled={removing != null}>
-                  <Trash2 size={16} /> {removing === 'delete' ? 'Deleting…' : pendingRemove.length === 1 ? 'Delete module' : 'Delete all'}
+                <button className="entry-cancel" type="button" onClick={closeRemove} disabled={removing}>Cancel</button>
+                <button className="entry-submit danger-button" type="button" onClick={() => void confirmRemove()} disabled={removing}>
+                  <Trash2 size={16} /> {removing ? 'Deletingâ€¦' : pendingRemove.length === 1 ? 'Delete module' : 'Delete all'}
                 </button>
               </div>
             </div>

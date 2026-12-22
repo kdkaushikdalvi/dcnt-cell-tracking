@@ -3,7 +3,7 @@ import CellEntries from '../components/cell-entry/CellEntries'
 
 export default function CellEntryPage() {
   return (
-    <AppLayout title="Cells">
+    <AppLayout title="Sorted Cells">
       <CellEntries />
     </AppLayout>
   )
