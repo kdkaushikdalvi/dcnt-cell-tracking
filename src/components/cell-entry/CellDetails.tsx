@@ -16,7 +16,7 @@ export default function CellDetails({ entry }: { entry: ProductionEntry }) {
         {entry.moduleCode && <div><dt>Module</dt><dd><Link to="/modules">{entry.moduleCode}</Link></dd></div>}
         {entry.packCode && <div><dt>Pack</dt><dd><Link to="/packs">{entry.packCode}</Link></dd></div>}
         <div><dt>Voltage</dt><dd>{formatReading(entry.voltage ?? entry.traceability?.ocv, 'V')}</dd></div>
-        <div><dt>IR</dt><dd>{formatReading(entry.ir ?? entry.traceability?.ir, 'mO')}</dd></div>
+        <div><dt>IR</dt><dd>{formatReading(entry.ir ?? entry.traceability?.ir, 'mΩ')}</dd></div>
         <div><dt>Date and Time</dt><dd>{formatDateTime(entry.dateTime)}</dd></div>
       </dl>
       {entry.testResult && (

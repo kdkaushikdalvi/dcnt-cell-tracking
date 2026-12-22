@@ -220,7 +220,7 @@ export default function ModulesPage() {
             <div className="entries-tools">
               <label className="entries-search">
                 <Search size={16} className="icon icon--blue" />
-                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search modules or cellsâ€¦" aria-label="Search modules" />
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search modules or cells..." aria-label="Search modules" />
               </label>
               <button className="icon-button" aria-label="Refresh modules" onClick={() => void load()}><RefreshCw size={17} className="icon icon--teal" /></button>
             </div>
@@ -238,7 +238,7 @@ export default function ModulesPage() {
                     <tr key={entry.id} className="entry-row" tabIndex={0} aria-label={`View details for cell ${entry.cell}`} onClick={() => setViewingCell(entry)} onKeyDown={(event) => { if (event.key === 'Enter') setViewingCell(entry) }}>
                       <td className="cell-strong">{entry.cell}</td>
                       <td className={(entry.voltage ?? entry.traceability?.ocv) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.voltage ?? entry.traceability?.ocv, 'V')}</td>
-                      <td className={(entry.ir ?? entry.traceability?.ir) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.ir ?? entry.traceability?.ir, 'mO')}</td>
+                      <td className={(entry.ir ?? entry.traceability?.ir) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.ir ?? entry.traceability?.ir, 'mΩ')}</td>
                       <td>{formatDateTime(entry.dateTime)}</td>
                       <td className="cell-actions"><div className="row-actions">
                         <button className="icon-button row-action row-action--delete" aria-label={`Remove ${entry.cell} from the scan list`} title="Remove from scan list" onClick={(event) => { event.stopPropagation(); setScannedCells((current) => current.filter((cell) => cell !== entry.cell.trim())) }}><X size={16} /></button>
@@ -283,7 +283,7 @@ export default function ModulesPage() {
                       <span className="icon-chip icon-chip--pink"><Layers size={17} /></span>
 
                       <div className="group-title">
-                        <h2>{module.code} <button type="button" className="icon-button row-action row-action--edit" aria-label={`Edit module code ${module.code}`} title="Edit module code" onClick={() => { setEditingModule(module); setModuleCodeDraft(module.code); setModuleCodeError('') }}><Pencil size={15} /></button></h2>
+                        <h2><span>{module.code}</span><button type="button" className="icon-button row-action row-action--edit" aria-label={`Edit module code ${module.code}`} title="Edit module code" onClick={() => { setEditingModule(module); setModuleCodeDraft(module.code); setModuleCodeError('') }}><Pencil size={15} /></button></h2>
                         <p>
                           <span className={`grade-pill ${module.ngCount ? 'grade-pill--ng' : 'grade-pill--ok'}`}>{module.ngCount ? `${module.ngCount} NG` : 'All OK'}</span>
                           {module.lastGradedAt && ` Last graded ${formatDateTime(module.lastGradedAt)}`}
@@ -320,7 +320,7 @@ export default function ModulesPage() {
                                   <td className="cell-num">{index + 1}</td>
                                   <td className="cell-strong">{cell.cell}</td>
                                   <td className={(cell.voltage ?? cell.traceability?.ocv) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(cell.voltage ?? cell.traceability?.ocv, 'V')}</td>
-                                  <td className={(cell.ir ?? cell.traceability?.ir) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(cell.ir ?? cell.traceability?.ir, 'mO')}</td>
+                                  <td className={(cell.ir ?? cell.traceability?.ir) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(cell.ir ?? cell.traceability?.ir, 'mΩ')}</td>
                                   <td>{formatDateTime(cell.dateTime)}</td>
                                 </tr>
                               ))}

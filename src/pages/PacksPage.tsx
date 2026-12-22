@@ -191,7 +191,7 @@ export default function PacksPage() {
             <div className="entries-tools">
               <label className="entries-search">
                 <Search size={16} className="icon icon--blue" />
-                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search packs, modules or cells…" aria-label="Search packs" />
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search packs..." aria-label="Search packs, modules, and cells" />
               </label>
               <button className="icon-button" aria-label="Refresh packs" onClick={() => void load()}><RefreshCw size={17} className="icon icon--teal" /></button>
             </div>

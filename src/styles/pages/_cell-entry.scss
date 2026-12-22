@@ -327,6 +327,11 @@
     background: #f8fafd;
   }
 
+  tbody tr:hover .cell-strong {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .cell-num {
     color: #9aa3b0;
     font-family: var(--font-mono);

@@ -62,13 +62,27 @@
 
   h2 {
     margin: 0;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 5px;
     color: $text-strong;
     font-family: var(--font-display);
     font-size: var(--fs-lg);
     font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    > span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+
+    > span:hover { text-decoration: underline; }
+
+    > button { flex: 0 0 auto; }
   }
 
   p {

@@ -268,7 +268,7 @@ export default function CellEntries() {
                 <tr key={entry.id} className={`entry-row ${entry.id === lastAddedId ? 'row-new' : ''} ${entry.cell === scannedCell ? 'row-scanned' : ''}`} onClick={() => openView(entry)} tabIndex={0} aria-label={`View details for cell ${entry.cell}`}>
                   <td className="cell-strong">{entry.cell}</td>
                   <td className={(entry.voltage ?? entry.traceability?.ocv) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.voltage ?? entry.traceability?.ocv, 'V')}</td>
-                  <td className={(entry.ir ?? entry.traceability?.ir) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.ir ?? entry.traceability?.ir, 'mO')}</td>
+                  <td className={(entry.ir ?? entry.traceability?.ir) == null ? 'cell-empty' : 'cell-reading'}>{formatReading(entry.ir ?? entry.traceability?.ir, 'mΩ')}</td>
                   <td>{formatDateTime(entry.dateTime)}</td>
                   <td className="cell-actions"><div className="row-actions">
                     <button className="icon-button row-action row-action--edit" aria-label={`Edit entry ${entry.cell}`} title="Edit" onClick={(event) => { event.stopPropagation(); openEdit(entry) }}><Pencil size={16} /></button>
