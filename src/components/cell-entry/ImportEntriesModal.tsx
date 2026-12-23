@@ -5,6 +5,7 @@ import Modal from '../Modal'
 import { entriesApi } from '../../services/api'
 import { getSession } from '../../lib/session'
 import type { ProductionEntry, ProductionEntryDraft, TestResult, TraceabilityResult } from '../../types'
+import { DATABASE_HINT } from '../../lib/firebase'
 
 const CHEMISTRIES = ['LFP', 'NMC'] as const
 const CELL_TYPES = ['100', '150', '230', '314'] as const
@@ -474,7 +475,7 @@ export default function ImportEntriesModal({ existingEntries, variant = 'cells',
     }
     setImporting(false)
     if (failedCells.length === validRows.length) {
-      setError('Nothing could be saved. Is the local database running? (npm run server)')
+      setError(`Nothing could be saved. ${DATABASE_HINT}`)
       return
     }
     onImported(created, updated, failedCells)

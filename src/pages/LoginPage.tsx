@@ -2,11 +2,14 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/BrandLogo'
 import { saveSession } from '../lib/session'
+import { signInWithEmailAndPassword } from 'firebase/auth'
+import { auth, emailForEmployeeCode, firebaseEnabled } from '../lib/firebase'
+import { usersApi } from '../services/api'
 
 export default function LoginPage() {
   const navigate = useNavigate()
-  const [empcode, setEmpcode] = useState('dcnt041')
-  const [password, setPassword] = useState('kaushik')
+  const [empcode, setEmpcode] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -15,11 +18,20 @@ export default function LoginPage() {
     setError('')
     setSaving(true)
     try {
-      // UI preview mode: authentication is local and does not depend on db.json.
-      saveSession({ id: `mock-${empcode.trim() || 'user'}`, name: empcode.trim() || 'Demo User', empcode: empcode.trim() || 'demo' })
+      if (firebaseEnabled && auth) {
+        const credential = await signInWithEmailAndPassword(auth, emailForEmployeeCode(empcode), password)
+        const profile = await usersApi.findById(credential.user.uid)
+        if (!profile) throw new Error('Account profile is missing. Contact an administrator.')
+        saveSession(profile)
+      } else {
+        // Local preview mode remains available when Firebase config is not set.
+        saveSession({ id: `mock-${empcode.trim() || 'user'}`, name: empcode.trim() || 'Demo User', empcode: empcode.trim() || 'demo' })
+      }
       navigate('/', { replace: true })
-    } catch {
-      setError('Could not sign in. Please check your details and try again.')
+    } catch (cause) {
+      setError(cause instanceof Error && cause.message.startsWith('Account profile')
+        ? cause.message
+        : 'Could not sign in. Check your employee code and password.')
     } finally {
       setSaving(false)
     }

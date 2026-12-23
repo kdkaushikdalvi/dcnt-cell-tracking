@@ -6,6 +6,7 @@ import Modal from '../components/Modal'
 import { entriesApi, groupsApi } from '../services/api'
 import { formatDateTime, formatRange, formatReading } from '../lib/format'
 import type { CellGroup, ProductionEntry } from '../types'
+import { DATABASE_HINT } from '../lib/firebase'
 
 export default function CellGroupsPage() {
   const [groups, setGroups] = useState<CellGroup[]>([])
@@ -31,7 +32,7 @@ export default function CellGroupsPage() {
       setGroups(groupList)
       setEntries(entryList)
     } catch {
-      setLoadError('Could not load cell groups. Is the local database running? (npm run server)')
+      setLoadError(`Could not load cell groups. ${DATABASE_HINT}`)
     } finally {
       setLoading(false)
     }

@@ -4,6 +4,8 @@ import { ArrowLeft, Check, LockKeyhole, UserRound } from 'lucide-react'
 import BrandLogo from '../components/BrandLogo'
 import { usersApi } from '../services/api'
 import { hashPassword } from '../lib/auth'
+import { createUserWithEmailAndPassword, deleteUser } from 'firebase/auth'
+import { auth, emailForEmployeeCode, firebaseEnabled } from '../lib/firebase'
 
 export default function RegistrationPage() {
   const [name, setName] = useState('')
@@ -19,17 +21,31 @@ export default function RegistrationPage() {
     setError('')
     setSaving(true)
     try {
-      const existing = await usersApi.findByEmpcode(empcode.trim())
-      if (existing) {
-        setError('That employee code is already registered.')
-        return
+      if (firebaseEnabled && auth) {
+        const credential = await createUserWithEmailAndPassword(auth, emailForEmployeeCode(empcode), password)
+        try {
+          await usersApi.create({ name: name.trim(), empcode: empcode.trim() }, credential.user.uid)
+        } catch (cause) {
+          await deleteUser(credential.user)
+          throw cause
+        }
+      } else {
+        const existing = await usersApi.findByEmpcode(empcode.trim())
+        if (existing) {
+          setError('That employee code is already registered.')
+          return
+        }
+        const passwordHash = await hashPassword(password)
+        await usersApi.create({ name: name.trim(), empcode: empcode.trim(), passwordHash })
       }
-
-      const passwordHash = await hashPassword(password)
-      await usersApi.create({ name: name.trim(), empcode: empcode.trim(), passwordHash })
       setComplete(true)
-    } catch {
-      setError('Could not create your account. Please try again.')
+    } catch (cause) {
+      const code = (cause as { code?: string })?.code
+      setError(code === 'auth/email-already-in-use' ? 'That employee code is already registered.'
+        : code === 'auth/weak-password' ? 'Choose a stronger password (at least 6 characters).'
+        : code === 'auth/operation-not-allowed' ? 'Enable Email/Password under Firebase Authentication sign-in methods.'
+        : cause instanceof Error && cause.message ? cause.message
+        : 'Could not create your account. Please try again.')
     } finally {
       setSaving(false)
     }

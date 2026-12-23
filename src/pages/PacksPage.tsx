@@ -7,6 +7,7 @@ import CellDetails from '../components/cell-entry/CellDetails'
 import { entriesApi } from '../services/api'
 import { formatDateTime } from '../lib/format'
 import type { ProductionEntry } from '../types'
+import { DATABASE_HINT } from '../lib/firebase'
 
 interface PackModule {
   code: string
@@ -52,7 +53,7 @@ export default function PacksPage() {
     try {
       setEntries(await entriesApi.list())
     } catch {
-      setLoadError('Could not load packs. Is the local database running? (npm run server)')
+      setLoadError(`Could not load packs. ${DATABASE_HINT}`)
     } finally {
       setLoading(false)
     }

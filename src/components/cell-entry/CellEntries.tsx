@@ -7,6 +7,7 @@ import CellDetails from './CellDetails'
 import { entriesApi, groupsApi } from '../../services/api'
 import { formatDateTime, formatReading } from '../../lib/format'
 import type { CellGroup, ProductionEntry, ProductionEntryDraft } from '../../types'
+import { DATABASE_HINT } from '../../lib/firebase'
 
 const COLUMNS = ['Cell Code', 'Voltage', 'IR', 'Date']
 
@@ -62,7 +63,7 @@ export default function CellEntries() {
       setEntries(entryList)
       setGroups(groupList)
     } catch {
-      setLoadError('Could not load cell entries. Is the local database running? (npm run server)')
+      setLoadError(`Could not load cell entries. ${DATABASE_HINT}`)
     } finally {
       setLoading(false)
     }
@@ -115,7 +116,7 @@ export default function CellEntries() {
       setNotice('All cell entries and groups deleted')
       setWipeOpen(false)
     } catch {
-      setWipeError('Could not delete everything. Some data may remain; is the local database running? (npm run server)')
+      setWipeError(`Could not delete everything. Some data may remain. ${DATABASE_HINT}`)
       void loadEntries()
     } finally {
       setWiping(false)

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronDown, ChevronRight, Clock, Eraser, IdCard, LogOut, Menu } from 'lucide-react'
 import { clearSession, getSession, getUserInitials } from '../../lib/session'
+import { signOut } from 'firebase/auth'
+import { auth } from '../../lib/firebase'
 
 function formatLoginTime(value?: string) {
   if (!value) return 'This session'
@@ -44,7 +46,8 @@ export default function Topbar({ title, onOpenMenu }: TopbarProps) {
   }, [profileMenuOpen])
   const userName = user?.name || user?.empcode || 'User'
 
-  function logout() {
+  async function logout() {
+    if (auth) await signOut(auth)
     clearSession()
     navigate('/login', { replace: true })
   }
@@ -102,7 +105,7 @@ export default function Topbar({ title, onOpenMenu }: TopbarProps) {
                   <ChevronRight size={15} className="profile-action-arrow" aria-hidden="true" />
                 </button>
                 {cacheMessage && <div className="profile-cache-message" role="status">{cacheMessage}</div>}
-                <button className="profile-dropdown-item profile-logout" onClick={logout}>
+                <button className="profile-dropdown-item profile-logout" onClick={() => void logout()}>
                   <span className="profile-action-icon" aria-hidden="true"><LogOut size={15} /></span>
                   <span className="profile-action-label">Log out</span>
                   <ChevronRight size={15} className="profile-action-arrow" aria-hidden="true" />

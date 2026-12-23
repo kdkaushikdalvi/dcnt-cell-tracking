@@ -8,56 +8,1698 @@
       "createdAt": "2026-12-07T00:00:00.000Z"
     }
   ],
-  "formEntries": [
+  "cellEntries": [
     {
-      "cell": "02KCBE516314AHF5D6206329",
+      "cell": "02KCBE516314AHF5E6203421",
       "chemistry": "LFP",
-      "cellType": "100",
+      "cellType": "314",
       "make": "EVE",
       "testingPersonEmployeeCode": "dcnt041",
       "helper": "",
-      "id": "e7faba72-ad19-4f8c-a6d6-21e16e0cff6c",
-      "dateTime": "2026-12-07T10:28:07.781Z",
-      "createdAt": "2026-12-07T10:28:07.781Z",
-      "voltage": 3.2,
-      "ir": 0.18,
-      "gradedAt": "2026-12-08T06:33:06.156Z"
+      "id": "121fc0e8-0544-4457-8b98-6d7c8ca64c06",
+      "dateTime": "2026-12-22T11:10:15.120Z",
+      "createdAt": "2026-12-22T11:10:15.120Z",
+      "traceability": {
+        "thickness": 72.046,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:07:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:09:00.000Z",
+        "ocv": 3.216,
+        "ir": 0.205,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:09:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:09:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
     },
     {
-      "cell": "02KCBE516314AHF5D6206325",
+      "cell": "02KCBE516314AHF5E6200147",
       "chemistry": "LFP",
-      "cellType": "100",
+      "cellType": "314",
       "make": "EVE",
       "testingPersonEmployeeCode": "dcnt041",
       "helper": "",
-      "id": "aa9a4206-253c-46ff-b4e4-d17e88e0f3fc",
-      "dateTime": "2026-12-07T10:29:29.648Z",
-      "createdAt": "2026-12-07T10:29:29.648Z"
+      "id": "c74a350f-a997-4246-825a-251436b863af",
+      "dateTime": "2026-12-22T11:10:15.178Z",
+      "createdAt": "2026-12-22T11:10:15.178Z",
+      "traceability": {
+        "thickness": 71.699,
+        "testingPressure": 3.03,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:07:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:09:00.000Z",
+        "ocv": 3.293,
+        "ir": 0.199,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:09:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:09:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
     },
     {
-      "cell": "02KCBE516314AHF5D6206324",
+      "cell": "02KCBE516314AHF5C6009643",
       "chemistry": "LFP",
-      "cellType": "100",
+      "cellType": "314",
       "make": "EVE",
       "testingPersonEmployeeCode": "dcnt041",
       "helper": "",
-      "id": "7c96a0d6-8cdf-4196-9aad-3451e248e6d4",
-      "dateTime": "2026-12-08T04:29:08.610Z",
-      "createdAt": "2026-12-08T04:29:08.610Z"
+      "id": "759a5e6c-036a-4481-b200-843e47572df4",
+      "dateTime": "2026-12-22T11:10:15.251Z",
+      "createdAt": "2026-12-22T11:10:15.251Z",
+      "traceability": {
+        "thickness": 71.557,
+        "testingPressure": 2.988,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:07:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:08:00.000Z",
+        "ocv": 3.297,
+        "ir": 0.211,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:08:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:09:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
     },
     {
-      "cell": "02KCBE516314AHF5D6206328",
+      "cell": "02KCBE516314AHF5E6204083",
       "chemistry": "LFP",
-      "cellType": "100",
+      "cellType": "314",
       "make": "EVE",
       "testingPersonEmployeeCode": "dcnt041",
       "helper": "",
-      "id": "3c218627-95a0-4bca-9914-f8dd96deebe5",
-      "dateTime": "2026-12-08T06:33:48.002Z",
-      "createdAt": "2026-12-08T06:33:48.002Z",
-      "voltage": 3.2,
-      "ir": 0.18,
-      "gradedAt": "2026-12-08T06:40:04.630Z"
+      "id": "0ee6ad04-6193-452d-9990-6ed17b45604c",
+      "dateTime": "2026-12-22T11:10:15.312Z",
+      "createdAt": "2026-12-22T11:10:15.312Z",
+      "traceability": {
+        "thickness": 72.16,
+        "testingPressure": 3.032,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:07:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:08:00.000Z",
+        "ocv": 3.336,
+        "ir": 0.202,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:08:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:09:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5D6205684",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "eb7e54df-2d18-4f8a-b7a3-8693cca35a65",
+      "dateTime": "2026-12-22T11:10:15.372Z",
+      "createdAt": "2026-12-22T11:10:15.372Z",
+      "traceability": {
+        "thickness": 71.944,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:06:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:07:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.202,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:08:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:09:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6204521",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "cd445306-e6ba-4d29-a3cd-88f8b514ea36",
+      "dateTime": "2026-12-22T11:10:15.474Z",
+      "createdAt": "2026-12-22T11:10:15.474Z",
+      "traceability": {
+        "thickness": 72.157,
+        "testingPressure": 3.038,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:06:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:07:00.000Z",
+        "ocv": 3.218,
+        "ir": 0.2,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:08:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:09:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6201977",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "b6b3204c-1cf4-4b6c-9f8d-c485c73a6a1e",
+      "dateTime": "2026-12-22T11:10:15.553Z",
+      "createdAt": "2026-12-22T11:10:15.553Z",
+      "traceability": {
+        "thickness": 71.907,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:06:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:07:00.000Z",
+        "ocv": 3.336,
+        "ir": 0.204,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:08:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:08:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF548007277",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "dbc04343-cdf8-406d-8b9e-b073194c95a8",
+      "dateTime": "2026-12-22T11:10:15.652Z",
+      "createdAt": "2026-12-22T11:10:15.652Z",
+      "traceability": {
+        "thickness": 72.145,
+        "testingPressure": 3.038,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:06:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:07:00.000Z",
+        "ocv": 3.217,
+        "ir": 0.206,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:08:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:08:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5D6001156",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "71de51c3-06a7-4824-9dca-ef5730040eab",
+      "dateTime": "2026-12-22T11:10:15.720Z",
+      "createdAt": "2026-12-22T11:10:15.720Z",
+      "traceability": {
+        "thickness": 72.62,
+        "testingPressure": 2.988,
+        "thicknessResult": "NOK",
+        "thicknessAt": "2026-12-21T06:04:00.000Z",
+        "laserResult": "NOK",
+        "laserAt": "2026-12-21T06:06:00.000Z",
+        "ocv": 3.297,
+        "ir": 0.212,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:07:00.000Z",
+        "grade": "NG",
+        "gradeAt": "2026-12-21T06:08:00.000Z",
+        "ngReasons": "Thickness parameters are out of range",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001127",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "7af710a2-9a01-43f7-b372-5fff3091b8bd",
+      "dateTime": "2026-12-22T11:10:15.787Z",
+      "createdAt": "2026-12-22T11:10:15.787Z",
+      "traceability": {
+        "thickness": 71.346,
+        "testingPressure": 3.059,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:04:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:06:00.000Z",
+        "ocv": 3.299,
+        "ir": 0.205,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:07:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:08:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001135",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "56483e8f-42d4-4d61-bee0-8b1d60cebc18",
+      "dateTime": "2026-12-22T11:10:15.876Z",
+      "createdAt": "2026-12-22T11:10:15.876Z",
+      "traceability": {
+        "thickness": 72.123,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:03:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:06:00.000Z",
+        "ocv": 3.219,
+        "ir": 0.202,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:07:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:07:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001126",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "81436988-76b7-40a2-8823-c9f6ea89f1c9",
+      "dateTime": "2026-12-22T11:10:16.394Z",
+      "createdAt": "2026-12-22T11:10:16.394Z",
+      "traceability": {
+        "thickness": 71.676,
+        "testingPressure": 3.059,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:03:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:06:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.2,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:07:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:07:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF558003991",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "d20740fe-313d-4dd1-b6c5-b71fd062441c",
+      "dateTime": "2026-12-22T11:10:16.492Z",
+      "createdAt": "2026-12-22T11:10:16.492Z",
+      "traceability": {
+        "thickness": 72.199,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:03:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:06:00.000Z",
+        "ocv": 3.336,
+        "ir": 0.207,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:06:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:07:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001133",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "6dffdb7c-fcd8-4791-ade9-b7cfb5c79998",
+      "dateTime": "2026-12-22T11:10:16.588Z",
+      "createdAt": "2026-12-22T11:10:16.588Z",
+      "traceability": {
+        "thickness": 72.277,
+        "testingPressure": 3.049,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:03:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:06:00.000Z",
+        "ocv": 3.337,
+        "ir": 0.208,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:06:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:07:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5D6001192",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "815e0023-4f55-43c4-b784-aa38c1720c77",
+      "dateTime": "2026-12-22T11:10:16.675Z",
+      "createdAt": "2026-12-22T11:10:16.675Z",
+      "traceability": {
+        "thickness": 72.03,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:02:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:04:00.000Z",
+        "ocv": 3.299,
+        "ir": 0.208,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:06:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:06:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5C6009577",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "2d252089-b0bc-4d69-a0f6-bc2189f14c22",
+      "dateTime": "2026-12-22T11:10:16.734Z",
+      "createdAt": "2026-12-22T11:10:16.734Z",
+      "traceability": {
+        "thickness": 71.648,
+        "testingPressure": 3.043,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:02:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:04:00.000Z",
+        "ocv": 3.335,
+        "ir": 0.209,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:06:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:06:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6204525",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "9ea46894-b5f1-4775-a973-7882f459e84d",
+      "dateTime": "2026-12-22T11:10:16.787Z",
+      "createdAt": "2026-12-22T11:10:16.787Z",
+      "traceability": {
+        "thickness": 71.654,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:02:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:03:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.206,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:06:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:06:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5C6010226",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "d6f68c13-1dcb-4a63-8041-4a065afc4644",
+      "dateTime": "2026-12-22T11:10:16.856Z",
+      "createdAt": "2026-12-22T11:10:16.856Z",
+      "traceability": {
+        "thickness": 71.513,
+        "testingPressure": 3.043,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:02:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:03:00.000Z",
+        "ocv": 0,
+        "ir": 0,
+        "ocvIrResult": "NOK",
+        "ocvIrAt": "2026-12-21T06:06:00.000Z",
+        "grade": "NG",
+        "gradeAt": "2026-12-21T06:06:00.000Z",
+        "ngReasons": "OCVIR values out of range",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6202420",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "da5f5acb-6296-409d-8a3d-d37f92dd1a8e",
+      "dateTime": "2026-12-22T11:10:16.934Z",
+      "createdAt": "2026-12-22T11:10:16.934Z",
+      "traceability": {
+        "thickness": 71.999,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:02:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:03:00.000Z",
+        "ocv": 3.217,
+        "ir": 0.203,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:03:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:04:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5D6001767",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "45f17639-85e5-4501-b3c0-56913da9d2ee",
+      "dateTime": "2026-12-22T11:10:17.004Z",
+      "createdAt": "2026-12-22T11:10:17.004Z",
+      "traceability": {
+        "thickness": 71.126,
+        "testingPressure": 3.058,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:02:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:03:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.233,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:03:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:04:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001134",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "be95d49b-5191-4a81-8f41-f74cbb7b1335",
+      "dateTime": "2026-12-22T11:10:17.071Z",
+      "createdAt": "2026-12-22T11:10:17.071Z",
+      "traceability": {
+        "thickness": 71.984,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:01:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:02:00.000Z",
+        "ocv": 3.299,
+        "ir": 0.2,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:03:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:03:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6204192",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "d3cc3643-d436-418c-9ce3-efc100048d12",
+      "dateTime": "2026-12-22T11:10:17.106Z",
+      "createdAt": "2026-12-22T11:10:17.106Z",
+      "traceability": {
+        "thickness": 71.451,
+        "testingPressure": 3.059,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:01:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:02:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.208,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:03:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:03:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5C6009264",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "48020d7e-e525-4118-bc90-d1f7875e27f5",
+      "dateTime": "2026-12-22T11:10:17.155Z",
+      "createdAt": "2026-12-22T11:10:17.155Z",
+      "traceability": {
+        "thickness": 71.583,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:01:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5C6009528",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "841a1530-f2a6-4842-9407-fc82e5c90f88",
+      "dateTime": "2026-12-22T11:10:17.255Z",
+      "createdAt": "2026-12-22T11:10:17.255Z",
+      "traceability": {
+        "thickness": 71.656,
+        "testingPressure": 3.049,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:01:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:02:00.000Z",
+        "ocv": 3.229,
+        "ir": 0.215,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:02:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:03:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5D6205277",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "2e7afced-bce2-4018-9948-4a45ea9cadde",
+      "dateTime": "2026-12-22T11:10:17.312Z",
+      "createdAt": "2026-12-22T11:10:17.312Z",
+      "traceability": {
+        "thickness": 71.579,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:00:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:02:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.206,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:02:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:02:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6203621",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "e1d926f3-c477-4b88-986a-321930ff17c0",
+      "dateTime": "2026-12-22T11:10:17.387Z",
+      "createdAt": "2026-12-22T11:10:17.387Z",
+      "traceability": {
+        "thickness": 71.654,
+        "testingPressure": 3.04,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:00:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:02:00.000Z",
+        "ocv": 3.21,
+        "ir": 0.201,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:02:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:02:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6203521",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "1a6916ab-ec5c-4960-b170-c7d298cbbc57",
+      "dateTime": "2026-12-22T11:10:17.435Z",
+      "createdAt": "2026-12-22T11:10:17.435Z",
+      "traceability": {
+        "thickness": 72.007,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:00:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:01:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.206,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:02:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:02:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001125",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "bd612662-7c99-4496-bb60-1bca0a7444de",
+      "dateTime": "2026-12-22T11:10:17.499Z",
+      "createdAt": "2026-12-22T11:10:17.499Z",
+      "traceability": {
+        "thickness": 71.308,
+        "testingPressure": 3.038,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:00:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:01:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.179,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:02:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:02:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6201405",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "090ef6c6-d593-43fe-9bfe-59b5b03b196e",
+      "dateTime": "2026-12-22T11:10:17.557Z",
+      "createdAt": "2026-12-22T11:10:17.557Z",
+      "traceability": {
+        "thickness": 71.929,
+        "testingPressure": 2.988,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:00:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:01:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.204,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:01:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:02:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6201049",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "4a979710-835f-4f3a-a53e-76ff0f229491",
+      "dateTime": "2026-12-22T11:10:17.630Z",
+      "createdAt": "2026-12-22T11:10:17.630Z",
+      "traceability": {
+        "thickness": 71.434,
+        "testingPressure": 3.049,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T06:00:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:01:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.209,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:01:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:02:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6204531",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "247cabd6-d8c4-4851-b780-89d8cefa1dfa",
+      "dateTime": "2026-12-22T11:10:17.693Z",
+      "createdAt": "2026-12-22T11:10:17.693Z",
+      "traceability": {
+        "thickness": 72.336,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:59:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:00:00.000Z",
+        "ocv": 3.217,
+        "ir": 0.203,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:01:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:01:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5D6206315",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "9f7f7d88-995d-48b3-941d-aa9f32089cad",
+      "dateTime": "2026-12-22T11:10:17.755Z",
+      "createdAt": "2026-12-22T11:10:17.755Z",
+      "traceability": {
+        "thickness": 72.235,
+        "testingPressure": 3.044,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:59:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:00:00.000Z",
+        "ocv": 3.216,
+        "ir": 0.201,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:01:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:01:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001026",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "6388f9e1-9e0e-46e0-9af7-af16a96b5ae4",
+      "dateTime": "2026-12-22T11:10:17.836Z",
+      "createdAt": "2026-12-22T11:10:17.836Z",
+      "traceability": {
+        "thickness": 72.24,
+        "testingPressure": 3.03,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:59:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T06:00:00.000Z",
+        "ocv": 3.216,
+        "ir": 0.205,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:00:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:01:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6201789",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "9c02d931-3a8c-43f4-9158-1c7c363df743",
+      "dateTime": "2026-12-22T11:10:17.904Z",
+      "createdAt": "2026-12-22T11:10:17.904Z",
+      "traceability": {
+        "thickness": 71.548,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:58:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:59:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.203,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:00:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:00:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6204044",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "f55c1970-cfb2-44ea-88f0-c0c35cfd6a70",
+      "dateTime": "2026-12-22T11:10:17.955Z",
+      "createdAt": "2026-12-22T11:10:17.955Z",
+      "traceability": {
+        "thickness": 71.484,
+        "testingPressure": 3.031,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:58:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:59:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.235,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:00:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:00:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6203611",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "4aeceb91-9556-4127-84b8-3c194e42be41",
+      "dateTime": "2026-12-22T11:10:18.034Z",
+      "createdAt": "2026-12-22T11:10:18.034Z",
+      "traceability": {
+        "thickness": 71.733,
+        "testingPressure": 2.999,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:58:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:59:00.000Z",
+        "ocv": 3.295,
+        "ir": 0.203,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:00:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:00:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5D6205950",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "efd33d9f-3ed3-4a71-bca8-92aa3ac1a75b",
+      "dateTime": "2026-12-22T11:10:18.105Z",
+      "createdAt": "2026-12-22T11:10:18.105Z",
+      "traceability": {
+        "thickness": 72.186,
+        "testingPressure": 3.019,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:58:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:59:00.000Z",
+        "ocv": 3.337,
+        "ir": 0.205,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T06:00:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:00:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5D6205763",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "815bb521-0b80-4de8-9374-ee79e8206c79",
+      "dateTime": "2026-12-22T11:10:18.186Z",
+      "createdAt": "2026-12-22T11:10:18.186Z",
+      "traceability": {
+        "thickness": 72.262,
+        "testingPressure": 2.988,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:57:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:58:00.000Z",
+        "ocv": 3.298,
+        "ir": 0.203,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T05:59:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:00:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6201252",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "b930beb5-15b2-4491-ab9f-d6bbeb3b0797",
+      "dateTime": "2026-12-22T11:10:18.238Z",
+      "createdAt": "2026-12-22T11:10:18.238Z",
+      "traceability": {
+        "thickness": 71.357,
+        "testingPressure": 3.019,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:57:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:58:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.203,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T05:59:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T06:00:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E6201737",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "e4ffe336-61b3-4809-af20-5d93f071a2ab",
+      "dateTime": "2026-12-22T11:10:18.289Z",
+      "createdAt": "2026-12-22T11:10:18.289Z",
+      "traceability": {
+        "thickness": 71.631,
+        "testingPressure": 2.988,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:57:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:58:00.000Z",
+        "ocv": 3.298,
+        "ir": 0.204,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T05:59:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T05:59:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5D6206306",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "5adcee46-6ef3-4c6e-a78d-420b9bc02944",
+      "dateTime": "2026-12-22T11:10:18.340Z",
+      "createdAt": "2026-12-22T11:10:18.340Z",
+      "traceability": {
+        "thickness": 71.79,
+        "testingPressure": 3.009,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:57:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:58:00.000Z",
+        "ocv": 3.217,
+        "ir": 0.187,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T05:59:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T05:59:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      }
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001098",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "591537b1-8236-4a2c-96eb-b8a757644082",
+      "dateTime": "2026-12-22T11:10:18.434Z",
+      "createdAt": "2026-12-22T11:10:18.434Z",
+      "traceability": {
+        "thickness": 72.198,
+        "testingPressure": 2.988,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:57:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:57:00.000Z",
+        "ocv": 3.218,
+        "ir": 0.207,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T05:58:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T05:59:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      },
+      "moduleCode": "MOD-1797937915096"
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001099",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "f31a4e90-44b0-4a75-8a61-f4873a4ecf65",
+      "dateTime": "2026-12-22T11:10:18.488Z",
+      "createdAt": "2026-12-22T11:10:18.488Z",
+      "traceability": {
+        "thickness": 71.175,
+        "testingPressure": 2.997,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:57:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:57:00.000Z",
+        "ocv": 3.294,
+        "ir": 0.203,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T05:58:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T05:59:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      },
+      "moduleCode": "MOD-1797937915096"
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001097",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "1ee6f8b2-b524-4f3a-88cb-1c7d33c4f7f8",
+      "dateTime": "2026-12-22T11:10:18.554Z",
+      "createdAt": "2026-12-22T11:10:18.554Z",
+      "traceability": {
+        "thickness": 72.374,
+        "testingPressure": 2.988,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:56:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:57:00.000Z",
+        "ocv": 3.297,
+        "ir": 0.203,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T05:58:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T05:58:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      },
+      "moduleCode": "MOD-1797937915096"
+    },
+    {
+      "cell": "02KCBE516314AHF5E0001100",
+      "chemistry": "LFP",
+      "cellType": "314",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "544bf1ce-d453-44bb-b9e1-11c1c9e45299",
+      "dateTime": "2026-12-22T11:10:18.601Z",
+      "createdAt": "2026-12-22T11:10:18.601Z",
+      "traceability": {
+        "thickness": 71.324,
+        "testingPressure": 2.998,
+        "thicknessResult": "OK",
+        "thicknessAt": "2026-12-21T05:56:00.000Z",
+        "laserResult": "OK",
+        "laserAt": "2026-12-21T05:57:00.000Z",
+        "ocv": 3.215,
+        "ir": 0.204,
+        "ocvIrResult": "OK",
+        "ocvIrAt": "2026-12-21T05:58:00.000Z",
+        "grade": "GRADE2",
+        "gradeAt": "2026-12-21T05:58:00.000Z",
+        "sourceFile": "Traceability_21-12-2026_11_41_44_Report Cell.xls",
+        "importedAt": "2026-12-22T11:10:13.537Z"
+      },
+      "moduleCode": "MOD-1797937915096"
     }
-  ]
+  ],
+  "cellGroups": [],
+  "routeLines": [
+    {
+      "id": "route-cabinet-assembly",
+      "name": "Cabinet assembly line",
+      "steps": [
+        {
+          "id": "step-1",
+          "name": "Compression"
+        },
+        {
+          "id": "step-2",
+          "name": "Module formation"
+        },
+        {
+          "id": "step-3",
+          "name": "Module placement inside cabinet"
+        },
+        {
+          "id": "step-4",
+          "name": "Sealant apply on cabinet"
+        },
+        {
+          "id": "step-5",
+          "name": "Assess fit on cabinet"
+        }
+      ],
+      "createdBy": "dcnt041",
+      "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+  ],
+  "scans": [
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924000178,
+      "id": 1
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924001687,
+      "id": 2
+    },
+    {
+      "value": "https://css.ext.hp.com/messenger/whatsApp/whatsApp_IN.html",
+      "createdAt": 1797924001936,
+      "id": 3
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924002441,
+      "id": 4
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924003952,
+      "id": 5
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924005468,
+      "id": 6
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924006723,
+      "id": 7
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924008235,
+      "id": 8
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924009744,
+      "id": 9
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924011256,
+      "id": 10
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924012772,
+      "id": 11
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924014284,
+      "id": 12
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924015798,
+      "id": 13
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924017310,
+      "id": 14
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924018818,
+      "id": 15
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924020329,
+      "id": 16
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797924021590,
+      "id": 17
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797924023101,
+      "id": 18
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797924024618,
+      "id": 19
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924032175,
+      "id": 20
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924033686,
+      "id": 21
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924035198,
+      "id": 22
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924036708,
+      "id": 23
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924038221,
+      "id": 24
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924039733,
+      "id": 25
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924041245,
+      "id": 26
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924042757,
+      "id": 27
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924044527,
+      "id": 28
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924046033,
+      "id": 29
+    },
+    {
+      "value": "02KCBE516314AHF5D6204905",
+      "createdAt": 1797924047545,
+      "id": 30
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924168957,
+      "id": 31
+    },
+    {
+      "value": "https://css.ext.hp.com/messenger/whatsApp/whatsApp_IN.html",
+      "createdAt": 1797924170223,
+      "id": 32
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924170471,
+      "id": 33
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924175761,
+      "id": 34
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924177779,
+      "id": 35
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797924181049,
+      "id": 36
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797924182819,
+      "id": 37
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924245713,
+      "id": 38
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924248205,
+      "id": 39
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924251988,
+      "id": 40
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924411926,
+      "id": 41
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797924433591,
+      "id": 42
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924452997,
+      "id": 43
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797924470223,
+      "id": 44
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924552997,
+      "id": 45
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924556266,
+      "id": 46
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797924558026,
+      "id": 47
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797924560038,
+      "id": 48
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924615605,
+      "id": 49
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797924675883,
+      "id": 50
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797924679416,
+      "id": 51
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924681684,
+      "id": 52
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924683697,
+      "id": 53
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924812151,
+      "id": 54
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797924814665,
+      "id": 55
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797924817435,
+      "id": 56
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924819449,
+      "id": 57
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797924853404,
+      "id": 58
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797924855419,
+      "id": 59
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797924857184,
+      "id": 60
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797924859455,
+      "id": 61
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797927718281,
+      "id": 62
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797927728603,
+      "id": 63
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797927754306,
+      "id": 64
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797927756323,
+      "id": 65
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797927758588,
+      "id": 66
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797927760100,
+      "id": 67
+    },
+    {
+      "value": "https://css.ext.hp.com/messenger/whatsApp/whatsApp_IN.html",
+      "createdAt": 1797927800171,
+      "id": 68
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797927822092,
+      "id": 69
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797927824611,
+      "id": 70
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797927826128,
+      "id": 71
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797927827384,
+      "id": 72
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797928308695,
+      "id": 73
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797928315505,
+      "id": 74
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797928317273,
+      "id": 75
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797928320295,
+      "id": 76
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797930955826,
+      "id": 77
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797930958595,
+      "id": 78
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797930960355,
+      "id": 79
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797930962370,
+      "id": 80
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797931161917,
+      "id": 81
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797931168215,
+      "id": 82
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797931170734,
+      "id": 83
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797931179052,
+      "id": 84
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797931181318,
+      "id": 85
+    },
+    {
+      "value": "02KCBE516314AHF5E0001099",
+      "createdAt": 1797937903069,
+      "id": 86
+    },
+    {
+      "value": "02KCBE516314AHF5E0001100",
+      "createdAt": 1797937905584,
+      "id": 87
+    },
+    {
+      "value": "02KCBE516314AHF5E0001097",
+      "createdAt": 1797937907854,
+      "id": 88
+    },
+    {
+      "value": "02KCBE516314AHF5E0001098",
+      "createdAt": 1797937909111,
+      "id": 89
+    }
+  ],
+  "modules": []
 }

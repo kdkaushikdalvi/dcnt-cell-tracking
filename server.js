@@ -10,11 +10,13 @@ const dbFile = path.resolve(root, process.env.DB_FILE ?? 'db.json')
 const port = Number(process.env.PORT ?? 3000)
 
 // Every collection the app reads or writes; json-server returns 404 for missing ones.
-const COLLECTIONS = ['users', 'formEntries', 'cellGroups', 'routeLines']
+const COLLECTIONS = ['users', 'cellEntries', 'cellGroups', 'routeLines', 'modules']
 const scans = []
 
 fs.mkdirSync(path.dirname(dbFile), { recursive: true })
 const db = fs.existsSync(dbFile) ? JSON.parse(fs.readFileSync(dbFile, 'utf8')) : {}
+// Cell entries were stored as formEntries before; carry older databases over.
+if (db.formEntries && !db.cellEntries) { db.cellEntries = db.formEntries; delete db.formEntries }
 for (const name of COLLECTIONS) db[name] ??= []
 fs.writeFileSync(dbFile, JSON.stringify(db, null, 2))
 

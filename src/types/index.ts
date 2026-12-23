@@ -2,11 +2,11 @@ export interface LocalUser {
   id: string
   name: string
   empcode: string
-  passwordHash: string
+  passwordHash?: string
   createdAt: string
 }
 
-export type LocalUserDraft = Pick<LocalUser, 'name' | 'empcode' | 'passwordHash'>
+export type LocalUserDraft = Pick<LocalUser, 'name' | 'empcode'> & Partial<Pick<LocalUser, 'passwordHash'>>
 
 export interface ProductionEntry {
   id: string
@@ -77,6 +77,20 @@ export interface CellGroup {
   entryIds: string[]
   createdBy: string
   createdAt: string
+}
+
+/** A battery module's own record (Firestore `modules`), kept in step with its cells' moduleCode by the Modules page. */
+export interface ModuleRecord {
+  /** The module code, URI-encoded so it is a valid document id. */
+  id: string
+  code: string
+  cellIds: string[]
+  cellCodes: string[]
+  cellCount: number
+  /** The pack the module went into, when all its cells share one. */
+  packCode?: string
+  createdAt: string
+  updatedAt: string
 }
 
 /** One station on a production route, e.g. "Compression". */

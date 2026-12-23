@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Camera, Check, Wifi } from 'lucide-react'
 import CameraScanner from '../components/cell-entry/CameraScanner'
+import { scansApi } from '../services/api'
 
 export default function WirelessScannerPage() {
   const [scanning, setScanning] = useState(false)
@@ -9,10 +10,7 @@ export default function WirelessScannerPage() {
 
   async function send(value: string) {
     try {
-      const response = await fetch('/api/scans', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ value, createdAt: Date.now() }),
-      })
-      if (!response.ok) throw new Error('Send failed')
+      await scansApi.send(value)
       setLast(value)
       setStatus('Sent to the desktop app')
       // Keep the camera active so consecutive cells can be scanned hands-free.

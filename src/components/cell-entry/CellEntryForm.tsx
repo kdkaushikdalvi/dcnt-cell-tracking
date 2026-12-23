@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Camera, ImagePlus } from 'lucide-react'
-import { entriesApi } from '../../services/api'
+import { entriesApi, scansApi } from '../../services/api'
 import { getSession } from '../../lib/session'
 import CameraScanner, { readCodeFromImage } from './CameraScanner'
 import type { ProductionEntry, ProductionEntryDraft } from '../../types'
@@ -34,12 +34,7 @@ export default function CellEntryForm({ onSaved, onCancel, initialCell = '' }: C
     let cursor = Date.now()
     const poll = async () => {
       try {
-        const scansUrl = import.meta.env.DEV
-          ? `/api/scans?createdAt_gte=${cursor + 1}`
-          : `/api/scans?after=${cursor}`
-        const response = await fetch(scansUrl)
-        if (!response.ok) return
-        const scans = await response.json() as Array<{ value: string, createdAt: number }>
+        const scans = await scansApi.after(cursor)
         if (!active || scans.length === 0) return
         cursor = Math.max(cursor, ...scans.map((scan) => scan.createdAt))
         acceptScannedValue(scans[scans.length - 1].value)

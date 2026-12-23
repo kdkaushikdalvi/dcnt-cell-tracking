@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Employee profile documents use the Firebase Auth UID as their document ID.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // The iPhone scanner is a public page. It may submit only a short scan value;
+    // only signed-in desktop app users can read the inbox.
+    match /scans/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['id', 'value', 'createdAt'])
+        && request.resource.data.value is string
+        && request.resource.data.value.size() > 0
+        && request.resource.data.value.size() <= 500
+        && request.resource.data.createdAt is int;
+      allow read: if request.auth != null;
+      allow update, delete: if false;
+    }
+
+    match /{collection}/{id} {
+      allow read, write: if request.auth != null
+        && collection in ['cellEntries', 'cellGroups', 'routeLines', 'modules'];
+    }
+  }
+}

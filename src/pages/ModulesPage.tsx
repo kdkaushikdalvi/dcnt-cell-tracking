@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useState } from 'react'
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, ChevronDown, Layers, Pencil, Plus, RefreshCw, ScanLine, Search, Trash2, X } from 'lucide-react'
 import AppLayout from '../components/layout/AppLayout'
@@ -6,9 +6,10 @@ import Modal from '../components/Modal'
 import CellDetails from '../components/cell-entry/CellDetails'
 import CellEntryForm from '../components/cell-entry/CellEntryForm'
 import CameraScanner from '../components/cell-entry/CameraScanner'
-import { entriesApi } from '../services/api'
+import { entriesApi, modulesApi, scansApi } from '../services/api'
 import { formatDateTime, formatReading } from '../lib/format'
-import type { ProductionEntry } from '../types'
+import type { ModuleRecord, ProductionEntry } from '../types'
+import { DATABASE_HINT } from '../lib/firebase'
 
 interface ModuleCard {
   code: string
@@ -20,6 +21,25 @@ interface ModuleCard {
 
 /** A cell is NG when the line graded it NG or it never got a grade (it left the line before grading). */
 const isNg = (entry: ProductionEntry) => !entry.traceability?.grade || /^ng$/i.test(entry.traceability.grade)
+
+/** The `modules` record a module should have; keeps the first createdAt. */
+function toRecord(module: ModuleCard, previous: ModuleRecord | undefined, now: string): ModuleRecord {
+  const packs = new Set(module.cells.map((cell) => cell.packCode).filter(Boolean))
+  const packCode = packs.size === 1 ? [...packs][0] : undefined
+  return {
+    id: modulesApi.idFor(module.code),
+    code: module.code,
+    cellIds: module.cells.map((cell) => cell.id),
+    cellCodes: module.cells.map((cell) => cell.cell),
+    cellCount: module.cells.length,
+    ...(packCode && { packCode }),
+    createdAt: previous?.createdAt ?? now,
+    updatedAt: now,
+  }
+}
+
+const sameRecord = (a: ModuleRecord, b: ModuleRecord) =>
+  a.code === b.code && a.packCode === b.packCode && a.cellIds.join('|') === b.cellIds.join('|')
 
 export default function ModulesPage() {
   const [entries, setEntries] = useState<ProductionEntry[]>([])
@@ -47,14 +67,26 @@ export default function ModulesPage() {
   // True while a module delete runs. Deleting a module only unlinks its cells; the cells are kept.
   const [removing, setRemoving] = useState(false)
   const [removeError, setRemoveError] = useState('')
+  // Stored `modules` records by id; null until read (or if reading failed, which pauses syncing).
+  const savedModules = useRef<Map<string, ModuleRecord> | null>(null)
+  // Syncs run one after another so a record is never created twice.
+  const syncQueue = useRef<Promise<void>>(Promise.resolve())
 
   const load = useCallback(async () => {
     setLoading(true)
     setLoadError('')
     try {
-      setEntries(await entriesApi.list())
+      const [loadedEntries, records] = await Promise.all([
+        entriesApi.list(),
+        modulesApi.list().catch(() => null),
+      ])
+      // Wait for any running sync so it does not write against the fresh records.
+      await syncQueue.current
+      savedModules.current = records && new Map(records.map((record) => [record.id, record]))
+      if (!records) setNotice('Could not read module records; they will not be updated.')
+      setEntries(loadedEntries)
     } catch {
-      setLoadError('Could not load modules. Is the local database running? (npm run server)')
+      setLoadError(`Could not load modules. ${DATABASE_HINT}`)
     } finally {
       setLoading(false)
     }
@@ -66,10 +98,7 @@ export default function ModulesPage() {
     if (!scanEnabled) return
     const timer = window.setInterval(async () => {
       try {
-        const url = import.meta.env.DEV ? `/api/scans?createdAt_gte=${scanCursor + 1}` : `/api/scans?after=${scanCursor}`
-        const response = await fetch(url)
-        if (!response.ok) return
-        const scans = await response.json() as Array<{ value: string, createdAt: number }>
+        const scans = await scansApi.after(scanCursor)
         if (!scans.length) return
         setScanCursor(Math.max(...scans.map((scan) => scan.createdAt)))
         const values = scans.map((scan) => scan.value.trim()).filter(Boolean)
@@ -103,6 +132,35 @@ export default function ModulesPage() {
       return { code, cells: sorted, ngCount: cells.filter(isNg).length, lastGradedAt: graded[graded.length - 1] }
     }).sort((a, b) => (b.lastGradedAt ?? '').localeCompare(a.lastGradedAt ?? '') || a.code.localeCompare(b.code))
   }, [entries])
+
+  // Keep one `modules` record per module, matching the cells' module codes: created, renamed,
+  // deleted and imported modules all update their records here.
+  useEffect(() => {
+    if (loading) return
+    syncQueue.current = syncQueue.current.then(async () => {
+      const saved = savedModules.current
+      if (!saved) return
+      const now = new Date().toISOString()
+      const wanted = new Map(modules.map((module) => {
+        const id = modulesApi.idFor(module.code)
+        return [id, toRecord(module, saved.get(id), now)]
+      }))
+      try {
+        for (const [id, record] of wanted) {
+          const previous = saved.get(id)
+          if (previous && sameRecord(previous, record)) continue
+          saved.set(id, await modulesApi.save(record, Boolean(previous)))
+        }
+        for (const id of [...saved.keys()]) {
+          if (wanted.has(id)) continue
+          await modulesApi.remove(id)
+          saved.delete(id)
+        }
+      } catch {
+        setNotice('Could not update module records. Refresh to retry.')
+      }
+    })
+  }, [modules, loading])
 
   const visibleModules = useMemo(() => {
     const term = query.trim().toLowerCase()
@@ -214,7 +272,7 @@ export default function ModulesPage() {
         <div className="entries-card groups-card">
           <div className="entries-toolbar">
             <div className="entries-count">
-              <strong>{modules.length}</strong> {modules.length === 1 ? 'module' : 'modules'} Â· {totalCells} {totalCells === 1 ? 'cell' : 'cells'}
+              <strong>{modules.length}</strong> {modules.length === 1 ? 'module' : 'modules'} · {totalCells} {totalCells === 1 ? 'cell' : 'cells'}
             </div>
             {notice && <span className="entry-status" role="status"><Check size={15} className="icon icon--green" /> {notice}</span>}
             <div className="entries-tools">
@@ -251,7 +309,7 @@ export default function ModulesPage() {
             {unmatchedScans.map((cell) => <div className="scanner-cell-row unknown" key={cell}><span>{cell}<small>Not in cell entries</small></span><button type="button" onClick={() => setAddingCell(cell)}><Plus size={15} /> Add new cell entry</button></div>)}
           </div>}
           {loading ? (
-            <div className="entries-state"><span className="loader" /> Loading modulesâ€¦</div>
+            <div className="entries-state"><span className="loader" /> Loading modules…</div>
           ) : loadError ? (
             <div className="entries-state entry-error">{loadError}</div>
           ) : modules.length === 0 ? (
@@ -261,7 +319,7 @@ export default function ModulesPage() {
               <span>Enable scanning, scan cells with your iPhone, then choose Create Module.</span>
             </div>
           ) : visibleModules.length === 0 ? (
-            <div className="entries-state">No modules match â€œ{query}â€.</div>
+            <div className="entries-state">No modules match “{query}”.</div>
           ) : (
             <div className="group-list">
               {visibleModules.map((module) => {
@@ -383,7 +441,7 @@ export default function ModulesPage() {
               <div className="entry-form-actions">
                 <button className="entry-cancel" type="button" onClick={closeRemove} disabled={removing}>Cancel</button>
                 <button className="entry-submit danger-button" type="button" onClick={() => void confirmRemove()} disabled={removing}>
-                  <Trash2 size={16} /> {removing ? 'Deletingâ€¦' : pendingRemove.length === 1 ? 'Delete module' : 'Delete all'}
+                  <Trash2 size={16} /> {removing ? 'Deleting…' : pendingRemove.length === 1 ? 'Delete module' : 'Delete all'}
                 </button>
               </div>
             </div>

@@ -8,7 +8,10 @@ const dbFile = path.join(root, 'db.json')
 const port = Number(process.env.API_PORT ?? 3001)
 
 const db = JSON.parse(fs.readFileSync(dbFile, 'utf8'))
+// Cell entries were stored as formEntries before; carry older databases over.
+if (db.formEntries && !db.cellEntries) { db.cellEntries = db.formEntries; delete db.formEntries }
 db.scans ??= []
+db.modules ??= []
 fs.writeFileSync(dbFile, JSON.stringify(db, null, 2))
 
 const server = jsonServer.create()
